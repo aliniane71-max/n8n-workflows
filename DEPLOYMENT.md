@@ -1,5 +1,10 @@
 # N8N Workflows Documentation Platform - Deployment Guide
 
+> **Décembre 2026 — v3 :** l'index de recherche est construit **dans l'image** (plus de volume de base),
+> le conteneur tourne en lecture seule, et les profils `monitoring` / Adminer ont été retirés des fichiers
+> compose. Commandes à jour : `CLAUDE.md` ; architecture et seuils de montée en charge : `ARCHITECTURE.md`.
+> Les sections ci-dessous qui contredisent ces points sont historiques.
+
 This guide covers deploying the N8N Workflows Documentation Platform in various environments.
 
 ## Quick Start (Docker)
