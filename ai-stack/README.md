@@ -275,19 +275,19 @@ GET http://comfyui:8188/system_stats
 
 ### Environment Variables (.env)
 
+`start.sh` / `start.ps1` create `.env` from `.env.example` on first run.
+`.env` is ignored by git: put your real values there.
+
 ```bash
 # Timezone
 TZ=America/Los_Angeles
-
-# n8n Basic Auth (optional)
-N8N_BASIC_AUTH_ACTIVE=false
-N8N_BASIC_AUTH_USER=admin
-N8N_BASIC_AUTH_PASSWORD=changeme
-
-# API Keys for Agent Zero (optional)
-OPENAI_API_KEY=sk-your-key-here
-ANTHROPIC_API_KEY=sk-ant-your-key-here
 ```
+
+n8n 1.0+ no longer uses `N8N_BASIC_AUTH_*`: it asks you to create an owner
+account the first time you open http://localhost:5678.
+
+API keys (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`) are not passed to containers by
+`docker-compose.yml` yet: add them under the service's `environment:` block if needed.
 
 ### Custom Webhook URL
 
