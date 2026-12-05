@@ -1,24 +1,17 @@
 {
   "id": "ViCY8FzVGcRsxVcK",
   "meta": {
-    "instanceId": "workflow-c2154085",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:50.133735",
-    "updatedAt": "2025-09-29T07:07:50.133749",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "660cf2c29eb19fa42319afac3bd2a4a74c6354b7c006403f6cba388968b63f5d",
+    "templateCredsSetupCompleted": true
   },
   "name": "Sell a Used Car",
   "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
+    {
+      "id": "a8B9vqj0vNLXcKVQ",
+      "name": "template",
+      "createdAt": "2025-04-04T15:38:37.785Z",
+      "updatedAt": "2025-04-04T15:38:37.785Z"
+    }
   ],
   "nodes": [
     {
@@ -30,8 +23,7 @@
         150
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "notes": "This manualTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "57d4671a-b782-46f1-8987-3100a2841aa4",
@@ -54,8 +46,7 @@
           ]
         }
       },
-      "typeVersion": 3.4,
-      "notes": "This set node performs automated tasks as part of the workflow."
+      "typeVersion": 3.4
     },
     {
       "id": "5ab2351d-08f5-46b6-b790-3c388572a4ae",
@@ -69,8 +60,7 @@
       "parameters": {
         "amount": 7
       },
-      "typeVersion": 1.1,
-      "notes": "This wait node performs automated tasks as part of the workflow."
+      "typeVersion": 1.1
     },
     {
       "id": "038a36e2-ed4e-4675-b933-3e3564cb8dc0",
@@ -84,8 +74,7 @@
         "mode": "runOnceForEachItem",
         "jsCode": "const sessionId = $json.sessionId\nconst windowId = $json.windowId\nconst response = JSON.parse($json.data.modelResponse)\n\nreturn { json: {\n  sessionId,\n  windowId,\n  response\n}}"
       },
-      "typeVersion": 2,
-      "notes": "This code node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "1017f269-03ea-4cd6-866c-b91539a05844",
@@ -99,7 +88,7 @@
         "rules": {
           "values": [
             {
-              "outputKey": "YOUR_CREDENTIAL_HERE",
+              "outputKey": "Type",
               "conditions": {
                 "options": {
                   "version": 2,
@@ -123,7 +112,7 @@
               "renameOutput": true
             },
             {
-              "outputKey": "YOUR_CREDENTIAL_HERE",
+              "outputKey": "Click",
               "conditions": {
                 "options": {
                   "version": 2,
@@ -147,7 +136,7 @@
               "renameOutput": true
             },
             {
-              "outputKey": "YOUR_CREDENTIAL_HERE",
+              "outputKey": "Got price",
               "conditions": {
                 "options": {
                   "version": 2,
@@ -174,8 +163,7 @@
         },
         "options": {}
       },
-      "typeVersion": 3.2,
-      "notes": "This switch node performs automated tasks as part of the workflow."
+      "typeVersion": 3.2
     },
     {
       "id": "a0c966af-1555-4837-a700-d2ebdc0628fa",
@@ -210,8 +198,7 @@
           ]
         }
       },
-      "typeVersion": 3.4,
-      "notes": "This set node performs automated tasks as part of the workflow."
+      "typeVersion": 3.4
     },
     {
       "id": "a0a4c48a-568b-4ad4-9e18-a7e1167d2b06",
@@ -238,8 +225,7 @@
           "name": "[PROD] Airtop"
         }
       },
-      "typeVersion": 1,
-      "notes": "This airtop node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "3dfe1739-0c68-4d66-96f0-ee6999cf7cbb",
@@ -263,8 +249,7 @@
           "name": "[PROD] Airtop"
         }
       },
-      "typeVersion": 1,
-      "notes": "This airtop node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "058544cb-a5d0-4e9d-bc95-a351a7432f09",
@@ -281,8 +266,7 @@
           "name": "[PROD] Airtop"
         }
       },
-      "typeVersion": 1,
-      "notes": "This airtop node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "0418f412-c5e0-409c-93a6-45b281034711",
@@ -293,7 +277,7 @@
         150
       ],
       "parameters": {
-        "url": "{{ $env.WEBHOOK_URL }}",
+        "url": "https://sell.peddle.com/instant-offer",
         "resource": "window",
         "additionalFields": {
           "waitUntil": "domContentLoaded"
@@ -305,8 +289,7 @@
           "name": "[PROD] Airtop"
         }
       },
-      "typeVersion": 1,
-      "notes": "This airtop node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "39fdcead-1709-4648-8660-575055e82284",
@@ -327,8 +310,7 @@
           "name": "[PROD] Airtop"
         }
       },
-      "typeVersion": 1,
-      "notes": "This airtop node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "74f40e8f-e6cd-4738-b98a-6871c1d75654",
@@ -348,8 +330,7 @@
           "name": "[PROD] Airtop"
         }
       },
-      "typeVersion": 1,
-      "notes": "This airtop node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "777542c9-c926-4d06-ad8a-2a0c43258a7d",
@@ -386,7 +367,7 @@
         "resource": "extraction",
         "operation": "query",
         "additionalFields": {
-          "outputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"question\": {\n      \"type\": \"string\",\n      \"description\": \"The main question presented to the user on the screen.\"\n    },\n    \"action\": {\n      \"type\": \"string\",\n      \"description\": \"The action to be performed, either clicking a button or typing in a text box.\"\n    },\n    \"element\": {\n      \"type\": \"string\",\n      \"description\": \"Description of the text box to type in or button to click.\"\n    },\n    \"text\": {\n      \"type\": \"string\",\n      \"description\": \"Text to type if the action is TYPE.\"\n    }\n  },\n  \"required\": [\n    \"question\",\n    \"action\",\n    \"element\",\n    \"text\"\n  ],\n  \"additionalProperties\": false,\n  \"$schema\": \"{{ $env.WEBHOOK_URL }}\"\n}",
+          "outputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"question\": {\n      \"type\": \"string\",\n      \"description\": \"The main question presented to the user on the screen.\"\n    },\n    \"action\": {\n      \"type\": \"string\",\n      \"description\": \"The action to be performed, either clicking a button or typing in a text box.\"\n    },\n    \"element\": {\n      \"type\": \"string\",\n      \"description\": \"Description of the text box to type in or button to click.\"\n    },\n    \"text\": {\n      \"type\": \"string\",\n      \"description\": \"Text to type if the action is TYPE.\"\n    }\n  },\n  \"required\": [\n    \"question\",\n    \"action\",\n    \"element\",\n    \"text\"\n  ],\n  \"additionalProperties\": false,\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\"\n}",
           "includeVisualAnalysis": true
         }
       },
@@ -396,40 +377,172 @@
           "name": "[PROD] Airtop"
         }
       },
-      "typeVersion": 1,
-      "notes": "This airtop node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-a7274367",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
   "active": false,
   "pinData": {},
   "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
+    "executionOrder": "v1"
   },
   "versionId": "7ad89f7e-cdbc-4ec4-b5a9-cc724677be15",
-  "connections": {},
-  "description": "Automated workflow: Sell a Used Car. This workflow processes data and performs automated tasks.",
-  "notes": "Excellent quality workflow: Sell a Used Car. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Type": {
+      "main": [
+        [
+          {
+            "node": "Wait 7 secs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Click": {
+      "main": [
+        [
+          {
+            "node": "Wait 7 secs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Click",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Offer received",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Variables": {
+      "main": [
+        [
+          {
+            "node": "Create session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 7 secs": {
+      "main": [
+        [
+          {
+            "node": "Take screenshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load website": {
+      "main": [
+        [
+          {
+            "node": "Click VIN button",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create session": {
+      "main": [
+        [
+          {
+            "node": "Load website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Offer received": {
+      "main": [
+        [
+          {
+            "node": "Terminate session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse response": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Take screenshot": {
+      "main": [
+        [
+          {
+            "node": "Think next action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Click VIN button": {
+      "main": [
+        [
+          {
+            "node": "Wait 7 secs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think next action": {
+      "main": [
+        [
+          {
+            "node": "Parse response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

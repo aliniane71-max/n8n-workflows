@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "Webhook",
@@ -15,8 +16,7 @@
         },
         "httpMethod": "POST"
       },
-      "typeVersion": 1,
-      "id": "node-f629c597"
+      "typeVersion": 1
     },
     {
       "name": "SearchTorrent",
@@ -28,8 +28,7 @@
       "parameters": {
         "functionCode": "const TorrentSearchApi = require('torrent-search-api');\n\nTorrentSearchApi.enableProvider('KickassTorrents');\nTorrentSearchApi.enableProvider('Rarbg');\n\nitem.title = $node[\"Webhook\"].json[\"body\"].title.trim();\n\nconst torrents = await TorrentSearchApi.search(item.title, 'All', 5);\n\nitem.torrents = torrents;\nitem.found = true;\n\nif(!torrents.length)\n  item.found = false;\n  \nconsole.log('Done!');\n\nreturn item;"
       },
-      "typeVersion": 1,
-      "id": "node-d1756a8e"
+      "typeVersion": 1
     },
     {
       "name": "Start download",
@@ -39,10 +38,10 @@
         280
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "http://localhost:9091/transmission/rpc",
         "options": {},
         "requestMethod": "POST",
-        "authentication": "{{ $credentials.basicAuth }}",
+        "authentication": "basicAuth",
         "jsonParameters": true,
         "bodyParametersJson": "={\"method\":\"torrent-add\",\"arguments\":{\"paused\":false,\"download-dir\":\"/media/FILM/TORRENT\",\"filename\":\"{{$node[\"SearchTorrent\"].json[\"torrents\"][0][\"magnet\"]}}\"}}",
         "headerParametersJson": "{\"X-Transmission-Session-Id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
@@ -51,8 +50,7 @@
         "httpBasicAuth": "Transmission-basic-auth"
       },
       "typeVersion": 1,
-      "continueOnFail": true,
-      "id": "node-612c79e9"
+      "continueOnFail": true
     },
     {
       "name": "IF",
@@ -71,8 +69,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-e4f9f859"
+      "typeVersion": 1
     },
     {
       "name": "Torrent not found",
@@ -89,8 +86,7 @@
       "credentials": {
         "telegramApi": "your_bot_credential"
       },
-      "typeVersion": 1,
-      "id": "node-fc097ed0"
+      "typeVersion": 1
     },
     {
       "name": "Telegram1",
@@ -107,8 +103,7 @@
       "credentials": {
         "telegramApi": "your_bot_credential"
       },
-      "typeVersion": 1,
-      "id": "node-b89cfbff"
+      "typeVersion": 1
     },
     {
       "name": "IF2",
@@ -127,8 +122,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-1d4d98cb"
+      "typeVersion": 1
     },
     {
       "name": "Start download new token",
@@ -138,10 +132,10 @@
         260
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "http://localhost:9091/transmission/rpc",
         "options": {},
         "requestMethod": "POST",
-        "authentication": "{{ $credentials.basicAuth }}",
+        "authentication": "basicAuth",
         "jsonParameters": true,
         "bodyParametersJson": "={\"method\":\"torrent-add\",\"arguments\":{\"paused\":false,\"download-dir\":\"/media/FILM/TORRENT\",\"filename\":\"{{$node[\"SearchTorrent\"].json[\"torrents\"][0][\"magnet\"]}}\"}}",
         "headerParametersJson": "={\"X-Transmission-Session-Id\":\"{{$node[\"Start download\"].json[\"error\"][\"response\"][\"headers\"][\"x-transmission-session-id\"]}}\"}"
@@ -149,55 +143,89 @@
       "credentials": {
         "httpBasicAuth": "Transmission-basic-auth"
       },
-      "typeVersion": 1,
-      "id": "node-b94d98ae"
-    },
-    {
-      "id": "error-e854522f",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-42b9fddb",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:45.060021",
-    "updatedAt": "2025-09-29T07:07:45.060030",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "Start download",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Torrent not found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF2": {
+      "main": [
+        [
+          {
+            "node": "Start download new token",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "SearchTorrent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SearchTorrent": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start download": {
+      "main": [
+        [
+          {
+            "node": "IF2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start download new token": {
+      "main": [
+        [
+          {
+            "node": "Telegram1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

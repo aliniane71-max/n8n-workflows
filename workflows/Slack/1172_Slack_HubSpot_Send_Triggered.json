@@ -20,12 +20,11 @@
       },
       "credentials": {
         "hubspotDeveloperApi": {
-          "id": "{{ $credentials.hubspotDeveloperApi.id }}",
+          "id": "58",
           "name": "Hubspot Developer account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-542efb57"
+      "typeVersion": 1
     },
     {
       "name": "Get contact email address",
@@ -47,12 +46,11 @@
       },
       "credentials": {
         "hubspotApi": {
-          "id": "{{ $credentials.hubspotApi.id }}",
+          "id": "57",
           "name": "Hubspot account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-f300abf3"
+      "typeVersion": 1
     },
     {
       "name": "validate the email",
@@ -67,12 +65,11 @@
       },
       "credentials": {
         "oneSimpleApi": {
-          "id": "{{ $credentials.oneSimpleApi.id }}",
+          "id": "33",
           "name": "One Simple account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-4081bbb3"
+      "typeVersion": 1
     },
     {
       "name": "If email is suspicious",
@@ -103,8 +100,7 @@
         },
         "combineOperation": "any"
       },
-      "typeVersion": 1,
-      "id": "node-73da7f61"
+      "typeVersion": 1
     },
     {
       "name": "Send to Slack",
@@ -121,59 +117,59 @@
       },
       "credentials": {
         "slackApi": {
-          "id": "{{ $credentials.slackApi.id }}",
+          "id": "53",
           "name": "Slack Access Token"
         }
       },
-      "typeVersion": 1,
-      "id": "node-b6a105a3"
-    },
-    {
-      "id": "error-456f6d07",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
   "active": false,
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "connections": {},
-  "meta": {
-    "instanceId": "workflow-fc89a119",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:52.326985",
-    "updatedAt": "2025-09-29T07:07:52.326993",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Check for valid Hubspot contact email. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "settings": {},
+  "connections": {
+    "validate the email": {
+      "main": [
+        [
+          {
+            "node": "If email is suspicious",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When contact created": {
+      "main": [
+        [
+          {
+            "node": "Get contact email address",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If email is suspicious": {
+      "main": [
+        [
+          {
+            "node": "Send to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get contact email address": {
+      "main": [
+        [
+          {
+            "node": "validate the email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "On clicking 'execute'",
@@ -8,8 +9,7 @@
         470
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-54ba8f7e"
+      "typeVersion": 1
     },
     {
       "name": "HTTP Request",
@@ -19,7 +19,7 @@
         470
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Config URL\"].json[\"next\"]}}",
         "options": {},
         "queryParametersUi": {
           "parameter": [
@@ -34,8 +34,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-4962624b"
+      "typeVersion": 1
     },
     {
       "name": "NoOp",
@@ -45,8 +44,7 @@
         470
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-3abbf3c2"
+      "typeVersion": 1
     },
     {
       "name": "Wait",
@@ -58,8 +56,7 @@
       "parameters": {
         "functionCode": "return new Promise((resolve, reject) => {\n      setTimeout(() => { resolve([{ json: {} }]) }, 5000);\n    })\n"
       },
-      "typeVersion": 1,
-      "id": "node-30d0e54a"
+      "typeVersion": 1
     },
     {
       "name": "Config URL",
@@ -71,8 +68,7 @@
       "parameters": {
         "functionCode": "\nlet next = 'https://api.hubapi.com/crm/v3/objects/contacts'\n\nif (items[0].json.next) {\n  next = items[0].json.next\n}\n\nreturn [\n  {\n    json: {\n      next : next\n    }\n  }\n]"
       },
-      "typeVersion": 1,
-      "id": "node-bd8e5aba"
+      "typeVersion": 1
     },
     {
       "name": "Check if pagination?",
@@ -92,8 +88,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-e04cba72"
+      "typeVersion": 1
     },
     {
       "name": "Set next URL",
@@ -115,8 +110,7 @@
         "keepOnlySet": true
       },
       "executeOnce": true,
-      "typeVersion": 1,
-      "id": "node-7becf9ef"
+      "typeVersion": 1
     },
     {
       "name": "Combine all data",
@@ -128,55 +122,93 @@
       "parameters": {
         "functionCode": "const allData = []\n\nlet counter = 0;\ndo {\n  try {\n    const items = $items(\"HTTP Request\", 0, counter).map(item => item.json.results);\n                    \n    const aja = items[0].map(item => {\n      return { json: item }\n    })    \n    \n    allData.push.apply(allData, aja);\n    //allData.push($items(\"Increment\", 0, counter));\n  } catch (error) {\n    return allData;  \n  }\n\n  counter++;\n} while(true);\n\n"
       },
-      "typeVersion": 1,
-      "id": "node-595a335c"
-    },
-    {
-      "id": "error-6ec0d0b5",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-4ce5740c",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:48.574719",
-    "updatedAt": "2025-09-29T07:07:48.574736",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "NoOp": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check if pagination?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config URL": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "NoOp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set next URL": {
+      "main": [
+        [
+          {
+            "node": "Config URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if pagination?": {
+      "main": [
+        [
+          {
+            "node": "Set next URL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Combine all data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Config URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

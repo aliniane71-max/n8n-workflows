@@ -1,15 +1,7 @@
 {
+  "name": "Calendlytrigger Workflow",
   "meta": {
-    "instanceId": "workflow-2a0dfbc4",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:42.274355",
-    "updatedAt": "2025-09-29T07:07:42.274386",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "237600ca44303ce91fa31ee72babcdc8493f55ee2c0e8aa2b78b3b4ce6f70bd9"
   },
   "nodes": [
     {
@@ -28,12 +20,11 @@
       },
       "credentials": {
         "calendlyApi": {
-          "id": "{{ $credentials.calendlyApi.id }}",
+          "id": "38",
           "name": "[UPDATE ME]"
         }
       },
-      "typeVersion": 1,
-      "notes": "This calendlyTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "46914a34-984e-4736-b2a3-6e97555b73c7",
@@ -51,12 +42,11 @@
       },
       "credentials": {
         "mauticApi": {
-          "id": "{{ $credentials.mauticApi.id }}",
+          "id": "34",
           "name": "[UPDATE ME]"
         }
       },
-      "typeVersion": 1,
-      "notes": "This mautic node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "df809a8d-7b05-4ecc-a022-7bb12842b4bc",
@@ -71,45 +61,20 @@
         "height": 229,
         "content": "### Create/update Mautic contact on a new Calendly event\n1. `On new event` triggers on new Calendly events.\n2. `Create/update contact` will create a contact in Mautic or update the contact's first name. If the contact's email is already in Mautic, then the first name will be overwritten to the new first name."
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-982950ac",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Calendlytrigger Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
-  },
-  "description": "Automated workflow: Calendlytrigger Workflow. This workflow integrates 3 different services: calendlyTrigger, stickyNote, mautic. It contains 3 nodes and follows best practices for error handling and security.",
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "notes": "Excellent quality workflow: Calendlytrigger Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "On new event": {
+      "main": [
+        [
+          {
+            "node": "Create/update contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

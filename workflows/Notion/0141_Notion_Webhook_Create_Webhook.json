@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "Extract Name and Email",
@@ -24,8 +25,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "node-00d3fe62"
+      "typeVersion": 1
     },
     {
       "name": "Sign Up",
@@ -42,17 +42,16 @@
           "responseData": ""
         },
         "httpMethod": "POST",
-        "authentication": "{{ $credentials.basicAuth }}"
+        "authentication": "basicAuth"
       },
       "credentials": {
         "httpBasicAuth": {
-          "id": "{{ $credentials.httpBasicAuth.id }}",
+          "id": "11",
           "name": "Oasis Basic Auth Creds"
         }
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-7e47ae02"
+      "typeVersion": 1
     },
     {
       "name": "If user exists",
@@ -74,8 +73,7 @@
       },
       "executeOnce": false,
       "typeVersion": 1,
-      "alwaysOutputData": false,
-      "id": "node-d59b24d4"
+      "alwaysOutputData": false
     },
     {
       "name": "Create User",
@@ -94,7 +92,7 @@
               "title": "={{$json[\"Name\"]}}"
             },
             {
-              "key": "{{ $credentials.key }}",
+              "key": "Email|email",
               "emailValue": "={{$json[\"Email\"]}}"
             }
           ]
@@ -102,12 +100,11 @@
       },
       "credentials": {
         "notionApi": {
-          "id": "{{ $credentials.notionApi.id }}",
+          "id": "3",
           "name": "Oasis Hub Production"
         }
       },
-      "typeVersion": 1,
-      "id": "node-db9bfe80"
+      "typeVersion": 1
     },
     {
       "name": "Query for User",
@@ -120,7 +117,7 @@
         "options": {
           "filter": {
             "singleCondition": {
-              "key": "{{ $credentials.key }}",
+              "key": "Email|email",
               "condition": "equals",
               "emailValue": "={{$json[\"Email\"]}}"
             }
@@ -132,14 +129,13 @@
       },
       "credentials": {
         "notionApi": {
-          "id": "{{ $credentials.notionApi.id }}",
+          "id": "3",
           "name": "Oasis Hub Production"
         }
       },
       "executeOnce": false,
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-ea410b9d"
+      "alwaysOutputData": true
     },
     {
       "name": "Query Current Semester",
@@ -153,7 +149,7 @@
           "sort": {
             "sortValue": [
               {
-                "key": "{{ $credentials.key }}",
+                "key": "created_time",
                 "direction": "descending",
                 "timestamp": true
               }
@@ -161,7 +157,7 @@
           },
           "filter": {
             "singleCondition": {
-              "key": "{{ $credentials.key }}",
+              "key": "Is Current?|checkbox",
               "condition": "equals",
               "checkboxValue": true
             }
@@ -174,12 +170,11 @@
       },
       "credentials": {
         "notionApi": {
-          "id": "{{ $credentials.notionApi.id }}",
+          "id": "3",
           "name": "Oasis Hub Production"
         }
       },
-      "typeVersion": 1,
-      "id": "node-b5ad55f4"
+      "typeVersion": 1
     },
     {
       "name": "Select Semester ID",
@@ -201,8 +196,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "node-df3cf317"
+      "typeVersion": 1
     },
     {
       "name": "Update Semester for User",
@@ -218,7 +212,7 @@
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "{{ $credentials.key }}",
+              "key": "Semesters|relation",
               "relationValue": [
                 "={{$json[\"allSemesterIDs\"].join(',')}}"
               ]
@@ -228,12 +222,11 @@
       },
       "credentials": {
         "notionApi": {
-          "id": "{{ $credentials.notionApi.id }}",
+          "id": "3",
           "name": "Oasis Hub Production"
         }
       },
-      "typeVersion": 1,
-      "id": "node-b99cfac9"
+      "typeVersion": 1
     },
     {
       "name": "Merge Semester ID",
@@ -245,8 +238,7 @@
       "parameters": {
         "mode": "multiplex"
       },
-      "typeVersion": 1,
-      "id": "node-7c993263"
+      "typeVersion": 1
     },
     {
       "name": "Concatenate Semester IDs",
@@ -258,8 +250,7 @@
       "parameters": {
         "functionCode": "for (item of items) {\n  // Get the current semester ID\n  const currentSemesterID = item.json[\"currentSemesterID\"]\n  let allSemesterIDs = [currentSemesterID];\n\n  // Add semesters that the user is already associated with\n  if (item.json[\"Semesters\"]?.length > 0) {\n    allSemesterIDs = allSemesterIDs.concat(item.json[\"Semesters\"].filter(semesterID => semesterID !== currentSemesterID));\n  }\n\n  // Set allSemesterIDs which is used to update the relation\n  item.json[\"allSemesterIDs\"] = allSemesterIDs\n}\n\nreturn items;\n"
       },
-      "typeVersion": 1,
-      "id": "node-0c9447dd"
+      "typeVersion": 1
     },
     {
       "name": "Merge",
@@ -273,8 +264,7 @@
         "propertyName1": "Email",
         "propertyName2": "Email"
       },
-      "typeVersion": 1,
-      "id": "node-776f29ce"
+      "typeVersion": 1
     },
     {
       "name": "Query User",
@@ -287,7 +277,7 @@
         "options": {
           "filter": {
             "singleCondition": {
-              "key": "{{ $credentials.key }}",
+              "key": "Email|email",
               "condition": "equals",
               "emailValue": "={{$json[\"Email\"]}}"
             }
@@ -300,60 +290,152 @@
       },
       "credentials": {
         "notionApi": {
-          "id": "{{ $credentials.notionApi.id }}",
+          "id": "3",
           "name": "Oasis Hub Production"
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-fc9f87f0"
-    },
-    {
-      "id": "error-bf74c630",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "alwaysOutputData": true
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-5928ee22",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:51.182418",
-    "updatedAt": "2025-09-29T07:07:51.182451",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "If user exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign Up": {
+      "main": [
+        [
+          {
+            "node": "Extract Name and Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query User": {
+      "main": [
+        [
+          {
+            "node": "Query Current Semester",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Semester ID",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Create User": {
+      "main": [
+        [
+          {
+            "node": "Query User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If user exists": {
+      "main": [
+        [
+          {
+            "node": "Query User",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query for User": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Semester ID": {
+      "main": [
+        [
+          {
+            "node": "Concatenate Semester IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Semester ID": {
+      "main": [
+        [
+          {
+            "node": "Merge Semester ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Name and Email": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Query for User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Current Semester": {
+      "main": [
+        [
+          {
+            "node": "Select Semester ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Concatenate Semester IDs": {
+      "main": [
+        [
+          {
+            "node": "Update Semester for User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

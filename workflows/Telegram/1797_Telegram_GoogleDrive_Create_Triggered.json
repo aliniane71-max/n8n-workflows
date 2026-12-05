@@ -1,25 +1,10 @@
 {
   "id": "a4GTp998ENMMfuqK",
   "meta": {
-    "instanceId": "workflow-f1198265",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:57.640642",
-    "updatedAt": "2025-09-29T07:07:57.640711",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "24bd2f3b51439b955590389bfa4dd9889fbd30343962de0b7daedce624cf4a71"
   },
   "name": "Save new Files received on Telegram to Google Drive",
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
+  "tags": [],
   "nodes": [
     {
       "id": "0fcb072b-ea4b-43b2-ad7c-46ad62b1e2ad",
@@ -44,8 +29,7 @@
           "name": "Telegram Notification Bot"
         }
       },
-      "typeVersion": 1,
-      "notes": "This telegramTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "08e492f8-b969-4de2-b207-17fcd3cb8787",
@@ -78,8 +62,7 @@
           ]
         }
       },
-      "typeVersion": 2,
-      "notes": "This if node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "f155a855-0eac-44c0-a52a-93446b9b3455",
@@ -101,7 +84,7 @@
           "__rl": true,
           "mode": "list",
           "value": "11gyG2TvG0sqCG202CN-w9rloGW-CzKBc",
-          "cachedResultUrl": "{{ $env.WEBHOOK_URL }}",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/11gyG2TvG0sqCG202CN-w9rloGW-CzKBc",
           "cachedResultName": "Demos"
         }
       },
@@ -111,63 +94,37 @@
           "name": "Google Drive account (automate everything)"
         }
       },
-      "typeVersion": 3,
-      "notes": "This googleDrive node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-46151ff9",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 3
     }
   ],
   "active": true,
   "pinData": {},
   "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
+    "executionOrder": "v1"
   },
   "versionId": "f474f0f2-6d57-4bb8-bf1d-15ed35cf8ef2",
   "connections": {
-    "0fcb072b-ea4b-43b2-ad7c-46ad62b1e2ad": {
+    "On new Telegram Message": {
       "main": [
         [
           {
-            "node": "error-handler-0fcb072b-ea4b-43b2-ad7c-46ad62b1e2ad-85147c5c",
+            "node": "If Message contains a File",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "f155a855-0eac-44c0-a52a-93446b9b3455": {
+    "If Message contains a File": {
       "main": [
         [
           {
-            "node": "error-handler-f155a855-0eac-44c0-a52a-93446b9b3455-ca83ed12",
+            "node": "Upload File to GDrive",
             "type": "main",
             "index": 0
           }
         ]
       ]
     }
-  },
-  "description": "Automated workflow: Save new Files received on Telegram to Google Drive. This workflow processes data and performs automated tasks.",
-  "notes": "Excellent quality workflow: Save new Files received on Telegram to Google Drive. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  }
 }

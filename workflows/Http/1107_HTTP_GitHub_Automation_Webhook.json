@@ -18,8 +18,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-7c1f8b6b"
+      "typeVersion": 1
     },
     {
       "name": "Dashboard Configuration",
@@ -70,8 +69,7 @@
         "options": {}
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-579e3274"
+      "typeVersion": 1
     },
     {
       "name": "Retrieve Docker Data",
@@ -81,7 +79,7 @@
         300
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=https://hub.docker.com/v2/repositories/{{$node[\"Dashboard Configuration\"].json[\"docker_name\"]}}/{{$node[\"Dashboard Configuration\"].json[\"docker_repository\"]}}",
         "options": {},
         "queryParametersUi": {
           "parameter": []
@@ -95,8 +93,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-a7cebcd4"
+      "typeVersion": 1
     },
     {
       "name": "Docker Pulls",
@@ -106,7 +103,7 @@
         220
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/docker_pulls",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -123,8 +120,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-3913b4fb"
+      "alwaysOutputData": true
     },
     {
       "name": "Docker Stars",
@@ -134,7 +130,7 @@
         400
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/docker_stars",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -151,8 +147,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-3bbee4a4"
+      "alwaysOutputData": true
     },
     {
       "name": "Retrieve npm Data",
@@ -162,7 +157,7 @@
         50
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=https://api.npms.io/v2/package/{{$node[\"Dashboard Configuration\"].json[\"npm_package\"]}}",
         "options": {},
         "headerParametersUi": {
           "parameter": [
@@ -173,8 +168,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-e8e30c55"
+      "typeVersion": 1
     },
     {
       "name": "GitHub Watchers",
@@ -184,7 +178,7 @@
         640
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/github_watchers",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -201,8 +195,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-2e3cc906"
+      "alwaysOutputData": true
     },
     {
       "name": "GitHub Forks",
@@ -212,7 +205,7 @@
         800
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/github_forks",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -229,8 +222,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-3ea18d51"
+      "alwaysOutputData": true
     },
     {
       "name": "GitHub Open Issues ",
@@ -240,7 +232,7 @@
         860
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/github_open_issues",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -257,8 +249,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-ec1c459f"
+      "alwaysOutputData": true
     },
     {
       "name": "GitHub Stars",
@@ -268,7 +259,7 @@
         560
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/github_stars",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -285,8 +276,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-f07df746"
+      "alwaysOutputData": true
     },
     {
       "name": "npm Maintenance",
@@ -296,7 +286,7 @@
         -90
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/npm_maintenance",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -313,8 +303,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-03218f2e"
+      "alwaysOutputData": true
     },
     {
       "name": "npm Popularity",
@@ -324,7 +313,7 @@
         0
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/npm_popularity",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -341,8 +330,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-5a131b9f"
+      "alwaysOutputData": true
     },
     {
       "name": "npm Quality",
@@ -352,7 +340,7 @@
         150
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/npm_quality",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -369,8 +357,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-7b5ce19f"
+      "alwaysOutputData": true
     },
     {
       "name": "npm Final",
@@ -380,7 +367,7 @@
         190
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/npm_final",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -397,8 +384,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-dec75faf"
+      "alwaysOutputData": true
     },
     {
       "name": "Product Hunt Rating",
@@ -408,7 +394,7 @@
         -510
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/prod_hunt_rating",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -425,8 +411,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-96d0f362"
+      "alwaysOutputData": true
     },
     {
       "name": "Product Hunt Reviews",
@@ -436,7 +421,7 @@
         -410
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/prod_hunt_reviews",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -453,8 +438,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-6f7052c4"
+      "alwaysOutputData": true
     },
     {
       "name": "Product Hunt Votes",
@@ -464,7 +448,7 @@
         -260
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/prod_hunt_votes",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -481,8 +465,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-7688d79d"
+      "alwaysOutputData": true
     },
     {
       "name": "Product Hunt Comments",
@@ -492,7 +475,7 @@
         -210
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Dashboard Configuration\"].json[\"dashboardHostname\"]}}/widgets/prod_hunt_comments",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -509,8 +492,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-0dd14b36"
+      "alwaysOutputData": true
     },
     {
       "name": "GitHub",
@@ -529,8 +511,7 @@
       "credentials": {
         "githubApi": ""
       },
-      "typeVersion": 1,
-      "id": "node-049da5c5"
+      "typeVersion": 1
     },
     {
       "name": "Retrieve Product Hunt Data",
@@ -542,7 +523,7 @@
         -360
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "https://api.producthunt.com/v2/api/graphql",
         "options": {},
         "requestMethod": "POST",
         "queryParametersUi": {
@@ -567,8 +548,7 @@
         }
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-52a8d17f"
+      "typeVersion": 1
     },
     {
       "name": "Massage npm Data",
@@ -580,8 +560,7 @@
       "parameters": {
         "functionCode": "items[0].json.score.detail.maintenance = parseFloat(items[0].json.score.detail.maintenance.toFixed(2));\nitems[0].json.score.detail.popularity= parseFloat(items[0].json.score.detail.popularity.toFixed(2));\nitems[0].json.score.detail.quality= parseFloat(items[0].json.score.detail.quality.toFixed(2));\nitems[0].json.score.final= parseFloat(items[0].json.score.final.toFixed(2));\n\nreturn items;"
       },
-      "typeVersion": 1,
-      "id": "node-04a85c51"
+      "typeVersion": 1
     },
     {
       "name": "Massage Product Hunt Data",
@@ -593,8 +572,7 @@
       "parameters": {
         "functionCode": "items[0].json.data.post.commentsCount = items[0].json.data.post.commentsCount.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\nitems[0].json.data.post.votesCount= items[0].json.data.post.votesCount.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\nitems[0].json.data.post.reviewsCount= items[0].json.data.post.reviewsCount.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n\nreturn items;\n"
       },
-      "typeVersion": 1,
-      "id": "node-ab80de6b"
+      "typeVersion": 1
     },
     {
       "name": "Massage Docker Data",
@@ -606,8 +584,7 @@
       "parameters": {
         "functionCode": "items[0].json.star_count = items[0].json.star_count.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\nitems[0].json.pull_count = items[0].json.pull_count.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n\nreturn items;\n"
       },
-      "typeVersion": 1,
-      "id": "node-958be9e9"
+      "typeVersion": 1
     },
     {
       "name": "Massage GitHub Data",
@@ -619,55 +596,186 @@
       "parameters": {
         "functionCode": "items[0].json.stargazers_count = items[0].json.stargazers_count.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\nitems[0].json.subscribers_count = items[0].json.subscribers_count.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\nitems[0].json.forks_count = items[0].json.forks_count.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\nitems[0].json.open_issues_count = items[0].json.open_issues_count.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n\nreturn items;"
       },
-      "typeVersion": 1,
-      "id": "node-c06de3c9"
-    },
-    {
-      "id": "error-b1d8d59a",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
   "active": true,
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "connections": {},
-  "meta": {
-    "instanceId": "workflow-174e4ee9",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:46.225750",
-    "updatedAt": "2025-09-29T07:07:46.225760",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Dashboard. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "settings": {},
+  "connections": {
+    "Cron": {
+      "main": [
+        [
+          {
+            "node": "Dashboard Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub": {
+      "main": [
+        [
+          {
+            "node": "Massage GitHub Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Massage npm Data": {
+      "main": [
+        [
+          {
+            "node": "npm Maintenance",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "npm Quality",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "npm Popularity",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "npm Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve npm Data": {
+      "main": [
+        [
+          {
+            "node": "Massage npm Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Massage Docker Data": {
+      "main": [
+        [
+          {
+            "node": "Docker Stars",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Docker Pulls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Massage GitHub Data": {
+      "main": [
+        [
+          {
+            "node": "GitHub Stars",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "GitHub Watchers",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "GitHub Forks",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "GitHub Open Issues ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Docker Data": {
+      "main": [
+        [
+          {
+            "node": "Massage Docker Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dashboard Configuration": {
+      "main": [
+        [
+          {
+            "node": "Retrieve Product Hunt Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Retrieve npm Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Retrieve Docker Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Massage Product Hunt Data": {
+      "main": [
+        [
+          {
+            "node": "Product Hunt Rating",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Product Hunt Reviews",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Product Hunt Votes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Product Hunt Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Product Hunt Data": {
+      "main": [
+        [
+          {
+            "node": "Massage Product Hunt Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

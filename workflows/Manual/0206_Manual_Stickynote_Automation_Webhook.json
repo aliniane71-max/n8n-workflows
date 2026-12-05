@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "On clicking 'execute'",
@@ -8,8 +9,7 @@
         300
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-03c5429d"
+      "typeVersion": 1
     },
     {
       "name": "Split Up Binary Data",
@@ -21,8 +21,7 @@
       "parameters": {
         "functionCode": "let results = [];\n\nfor (item of items) {\n    for (key of Object.keys(item.binary)) {\n        results.push({\n            json: {\n                fileName: item.binary[key].fileName\n            },\n            binary: {\n                data: item.binary[key],\n            }\n        });\n    }\n}\n\nreturn results;"
       },
-      "typeVersion": 1,
-      "id": "node-bf82135b"
+      "typeVersion": 1
     },
     {
       "name": "Download Example Data",
@@ -32,12 +31,11 @@
         300
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "https://static.thomasmartens.eu/n8n/three_more_files.zip",
         "options": {},
         "responseFormat": "file"
       },
-      "typeVersion": 1,
-      "id": "node-14a3d713"
+      "typeVersion": 1
     },
     {
       "name": "Decompress Example Data",
@@ -47,8 +45,7 @@
         300
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-b0d13554"
+      "typeVersion": 1
     },
     {
       "name": "Note",
@@ -62,8 +59,7 @@
         "height": 360,
         "content": "## Example Data\nThe first two nodes simply fetch some example data to work with.\n\nIn the real world, you'd probably process incoming emails, uploaded FTP files or something similar instead."
       },
-      "typeVersion": 1,
-      "id": "node-bd1fc66c"
+      "typeVersion": 1
     },
     {
       "name": "Note1",
@@ -77,55 +73,42 @@
         "height": 360,
         "content": "## Transformation\nThis is where the magic happens. Incoming files are split up into individual items, each with a single binary data object under the `data` key."
       },
-      "typeVersion": 1,
-      "id": "node-2d932800"
-    },
-    {
-      "id": "error-4e87a096",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-993a3eb6",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:48.696201",
-    "updatedAt": "2025-09-29T07:07:48.696212",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Download Example Data": {
+      "main": [
+        [
+          {
+            "node": "Decompress Example Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Download Example Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decompress Example Data": {
+      "main": [
+        [
+          {
+            "node": "Split Up Binary Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

@@ -1,15 +1,7 @@
 {
+  "name": "If Workflow",
   "meta": {
-    "instanceId": "workflow-03f45d97",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:45.742815",
-    "updatedAt": "2025-09-29T07:07:45.742822",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "237600ca44303ce91fa31ee72babcdc8493f55ee2c0e8aa2b78b3b4ce6f70bd9"
   },
   "nodes": [
     {
@@ -30,8 +22,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "notes": "This if node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "500ef1bd-8965-4245-81d7-14c3897b4275",
@@ -52,8 +43,7 @@
         },
         "options": {}
       },
-      "typeVersion": 1,
-      "notes": "This set node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "ab1a1335-92c8-41f8-b008-5b19530f08e9",
@@ -72,12 +62,11 @@
       },
       "credentials": {
         "pipedriveApi": {
-          "id": "{{ $credentials.pipedriveApi.id }}",
+          "id": "1",
           "name": "Pipedrive account"
         }
       },
-      "typeVersion": 1,
-      "notes": "This pipedrive node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "4fd06c6a-4975-4a6a-95f3-bb48f3e9bdf6",
@@ -97,12 +86,11 @@
       },
       "credentials": {
         "githubApi": {
-          "id": "{{ $credentials.githubApi.id }}",
+          "id": "7",
           "name": "GitHub account"
         }
       },
-      "typeVersion": 1,
-      "notes": "This githubTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "86554078-ce7c-4dd3-b36f-d1bf22530f7b",
@@ -123,12 +111,11 @@
       },
       "credentials": {
         "pipedriveApi": {
-          "id": "{{ $credentials.pipedriveApi.id }}",
+          "id": "1",
           "name": "Pipedrive account"
         }
       },
-      "typeVersion": 1,
-      "notes": "This pipedrive node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "c4a8dae8-d6f3-4309-8fa5-78d69cf1b1e8",
@@ -147,12 +134,11 @@
       },
       "credentials": {
         "pipedriveApi": {
-          "id": "{{ $credentials.pipedriveApi.id }}",
+          "id": "1",
           "name": "Pipedrive account"
         }
       },
-      "typeVersion": 1,
-      "notes": "This pipedrive node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "8dfa3e8e-29d8-4098-825d-8ec915ca6f3f",
@@ -163,19 +149,18 @@
         340
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$json[\"body\"].sender.url}}",
         "options": {},
-        "authentication": "{{ $credentials.predefinedCredentialType }}",
-        "nodeCredentialType": "YOUR_CREDENTIAL_HERE"
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi"
       },
       "credentials": {
         "githubApi": {
-          "id": "{{ $credentials.githubApi.id }}",
+          "id": "7",
           "name": "GitHub account"
         }
       },
-      "typeVersion": 2,
-      "notes": "This httpRequest node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "c4c2538a-28e8-4c75-856d-000a727a4f13",
@@ -195,104 +180,98 @@
       },
       "credentials": {
         "pipedriveApi": {
-          "id": "{{ $credentials.pipedriveApi.id }}",
+          "id": "1",
           "name": "Pipedrive account"
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "notes": "This pipedrive node performs automated tasks as part of the workflow."
+      "alwaysOutputData": true
     }
   ],
   "connections": {
-    "8dfa3e8e-29d8-4098-825d-8ec915ca6f3f": {
+    "On fork": {
       "main": [
         [
           {
-            "node": "error-handler-8dfa3e8e-29d8-4098-825d-8ec915ca6f3f",
+            "node": "Get Github user information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create lead": {
+      "main": [
+        [
+          {
+            "node": "Create note with github url",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create person": {
+      "main": [
+        [
+          {
+            "node": "Set person Id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set person Id": {
+      "main": [
+        [
+          {
+            "node": "Create lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "person exists": {
+      "main": [
+        [
+          {
+            "node": "Set person Id",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "error-handler-8dfa3e8e-29d8-4098-825d-8ec915ca6f3f-170b117c",
+            "node": "Create person",
             "type": "main",
             "index": 0
           }
-        ],
+        ]
+      ]
+    },
+    "Get Github user information": {
+      "main": [
         [
           {
-            "node": "error-handler-8dfa3e8e-29d8-4098-825d-8ec915ca6f3f-077740f4",
+            "node": "Search forkee in Pipedrive by email",
             "type": "main",
             "index": 0
           }
-        ],
+        ]
+      ]
+    },
+    "Search forkee in Pipedrive by email": {
+      "main": [
         [
           {
-            "node": "error-handler-8dfa3e8e-29d8-4098-825d-8ec915ca6f3f-80c31535",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-8dfa3e8e-29d8-4098-825d-8ec915ca6f3f-ed7019d4",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-8dfa3e8e-29d8-4098-825d-8ec915ca6f3f-4d8b3ad4",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-8dfa3e8e-29d8-4098-825d-8ec915ca6f3f-9f0c4a29",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-8dfa3e8e-29d8-4098-825d-8ec915ca6f3f-1d1440fe",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-8dfa3e8e-29d8-4098-825d-8ec915ca6f3f-74a0c3b7",
+            "node": "person exists",
             "type": "main",
             "index": 0
           }
         ]
       ]
     }
-  },
-  "name": "If Workflow",
-  "description": "Automated workflow: If Workflow. This workflow processes data and performs automated tasks.",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "notes": "Excellent quality workflow: If Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  }
 }

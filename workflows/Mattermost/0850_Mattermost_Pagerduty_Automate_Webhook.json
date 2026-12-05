@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "Ack",
@@ -13,8 +14,7 @@
         "options": {},
         "httpMethod": "POST"
       },
-      "typeVersion": 1,
-      "id": "node-85c65076"
+      "typeVersion": 1
     },
     {
       "name": "Resolve",
@@ -29,8 +29,7 @@
         "options": {},
         "httpMethod": "POST"
       },
-      "typeVersion": 1,
-      "id": "node-699d23c9"
+      "typeVersion": 1
     },
     {
       "name": "Webhook",
@@ -45,8 +44,7 @@
         "options": {},
         "httpMethod": "POST"
       },
-      "typeVersion": 1,
-      "id": "node-dc00c296"
+      "typeVersion": 1
     },
     {
       "name": "Jira1",
@@ -65,12 +63,11 @@
       },
       "credentials": {
         "jiraSoftwareCloudApi": {
-          "id": "{{ $credentials.jiraSoftwareCloudApi.id }}",
+          "id": "64",
           "name": "Jira SW Cloud account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-389a9465"
+      "typeVersion": 1
     },
     {
       "name": "Jira2",
@@ -88,12 +85,11 @@
       },
       "credentials": {
         "jiraSoftwareCloudApi": {
-          "id": "{{ $credentials.jiraSoftwareCloudApi.id }}",
+          "id": "64",
           "name": "Jira SW Cloud account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-ac00e1eb"
+      "typeVersion": 1
     },
     {
       "name": "PagerDuty1",
@@ -110,17 +106,16 @@
         "updateFields": {
           "status": "acknowledged"
         },
-        "authentication": "{{ $credentials.apiToken }}",
+        "authentication": "apiToken",
         "conferenceBridgeUi": {}
       },
       "credentials": {
         "pagerDutyApi": {
-          "id": "{{ $credentials.pagerDutyApi.id }}",
+          "id": "65",
           "name": "PagerDuty account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-971398ec"
+      "typeVersion": 1
     },
     {
       "name": "PagerDuty2",
@@ -137,17 +132,16 @@
         "updateFields": {
           "status": "resolved"
         },
-        "authentication": "{{ $credentials.apiToken }}",
+        "authentication": "apiToken",
         "conferenceBridgeUi": {}
       },
       "credentials": {
         "pagerDutyApi": {
-          "id": "{{ $credentials.pagerDutyApi.id }}",
+          "id": "65",
           "name": "PagerDuty account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-06d18468"
+      "typeVersion": 1
     },
     {
       "name": "Mattermost5",
@@ -164,12 +158,11 @@
       },
       "credentials": {
         "mattermostApi": {
-          "id": "{{ $credentials.mattermostApi.id }}",
+          "id": "61",
           "name": "Mattermost account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-4412798c"
+      "typeVersion": 1
     },
     {
       "name": "Mattermost6",
@@ -186,12 +179,11 @@
       },
       "credentials": {
         "mattermostApi": {
-          "id": "{{ $credentials.mattermostApi.id }}",
+          "id": "61",
           "name": "Mattermost account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-0b3d8090"
+      "typeVersion": 1
     },
     {
       "name": "Mattermost4",
@@ -214,7 +206,7 @@
                   "data_source": "custom",
                   "integration": {
                     "item": {
-                      "url": "{{ $env.BASE_URL }}",
+                      "url": "https://username.app.n8n.cloud/webhook/ack",
                       "context": {
                         "property": [
                           {
@@ -233,7 +225,7 @@
                   "data_source": "custom",
                   "integration": {
                     "item": {
-                      "url": "{{ $env.BASE_URL }}",
+                      "url": "https://username.app.n8n.cloud/webhook/resolve",
                       "context": {
                         "property": [
                           {
@@ -257,12 +249,11 @@
       },
       "credentials": {
         "mattermostApi": {
-          "id": "{{ $credentials.mattermostApi.id }}",
+          "id": "61",
           "name": "Mattermost account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-5519000f"
+      "typeVersion": 1
     },
     {
       "name": "Mattermost3",
@@ -279,12 +270,11 @@
       },
       "credentials": {
         "mattermostApi": {
-          "id": "{{ $credentials.mattermostApi.id }}",
+          "id": "61",
           "name": "Mattermost account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-c0ad2b56"
+      "typeVersion": 1
     },
     {
       "name": "Mattermost2",
@@ -301,12 +291,11 @@
       },
       "credentials": {
         "mattermostApi": {
-          "id": "{{ $credentials.mattermostApi.id }}",
+          "id": "61",
           "name": "Mattermost account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-ceee08c1"
+      "typeVersion": 1
     },
     {
       "name": "Mattermost1",
@@ -323,12 +312,11 @@
       },
       "credentials": {
         "mattermostApi": {
-          "id": "{{ $credentials.mattermostApi.id }}",
+          "id": "61",
           "name": "Mattermost account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-38122ee1"
+      "typeVersion": 1
     },
     {
       "name": "Mattermost7",
@@ -345,59 +333,122 @@
       },
       "credentials": {
         "mattermostApi": {
-          "id": "{{ $credentials.mattermostApi.id }}",
+          "id": "61",
           "name": "Mattermost account"
         }
       },
-      "typeVersion": 1,
-      "id": "node-0bff7578"
-    },
-    {
-      "id": "error-7bde3075",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-18d1d651",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:50.874082",
-    "updatedAt": "2025-09-29T07:07:50.874097",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Ack": {
+      "main": [
+        [
+          {
+            "node": "PagerDuty1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira1": {
+      "main": [
+        [
+          {
+            "node": "Mattermost3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Mattermost4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira2": {
+      "main": [
+        [
+          {
+            "node": "Mattermost6",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Mattermost7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve": {
+      "main": [
+        [
+          {
+            "node": "PagerDuty2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Mattermost1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PagerDuty1": {
+      "main": [
+        [
+          {
+            "node": "Mattermost5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PagerDuty2": {
+      "main": [
+        [
+          {
+            "node": "Jira2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mattermost1": {
+      "main": [
+        [
+          {
+            "node": "Mattermost2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mattermost2": {
+      "main": [
+        [
+          {
+            "node": "Jira1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

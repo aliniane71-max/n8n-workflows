@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "On clicking 'execute'",
@@ -8,8 +9,7 @@
         300
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-9f02c4e9"
+      "typeVersion": 1
     },
     {
       "name": "Customer Datastore",
@@ -22,8 +22,7 @@
         "operation": "getAllPeople",
         "returnAll": true
       },
-      "typeVersion": 1,
-      "id": "node-dad63eb8"
+      "typeVersion": 1
     },
     {
       "name": "SplitInBatches",
@@ -36,8 +35,7 @@
         "options": {},
         "batchSize": 1
       },
-      "typeVersion": 1,
-      "id": "node-072fd87d"
+      "typeVersion": 1
     },
     {
       "name": "HTTP Request",
@@ -47,7 +45,7 @@
         300
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "https://jsonplaceholder.typicode.com/posts",
         "options": {},
         "requestMethod": "POST",
         "bodyParametersUi": {
@@ -63,8 +61,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-72c0c332"
+      "typeVersion": 1
     },
     {
       "name": "Wait",
@@ -78,8 +75,7 @@
         "unit": "seconds",
         "amount": 4
       },
-      "typeVersion": 1,
-      "id": "node-228a9e32"
+      "typeVersion": 1
     },
     {
       "name": "Replace Me",
@@ -89,55 +85,69 @@
         300
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-c32a4f69"
-    },
-    {
-      "id": "error-3a7a45de",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-04f50cf1",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:58.261703",
-    "updatedAt": "2025-09-29T07:07:58.261713",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "SplitInBatches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SplitInBatches": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Datastore": {
+      "main": [
+        [
+          {
+            "node": "SplitInBatches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Customer Datastore",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

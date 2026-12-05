@@ -15,8 +15,7 @@
         "options": {},
         "httpMethod": "POST"
       },
-      "typeVersion": 1,
-      "id": "node-88a5ce00"
+      "typeVersion": 1
     },
     {
       "name": "Switch",
@@ -52,8 +51,7 @@
         "value1": "={{$node[\"Webhook\"].json[\"body\"][\"payload\"]}}",
         "dataType": "string"
       },
-      "typeVersion": 1,
-      "id": "node-4146aa2a"
+      "typeVersion": 1
     },
     {
       "name": "Resume",
@@ -63,8 +61,7 @@
         280
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-e0d9f60d"
+      "typeVersion": 1
     },
     {
       "name": "Check if Local",
@@ -84,8 +81,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-533100b0"
+      "typeVersion": 1
     },
     {
       "name": "Play",
@@ -95,8 +91,7 @@
         440
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-2e3e34fd"
+      "typeVersion": 1
     },
     {
       "name": "Don't Do Anything",
@@ -106,8 +101,7 @@
         220
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-c51d4816"
+      "typeVersion": 1
     },
     {
       "name": "Pause",
@@ -117,8 +111,7 @@
         680
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-a754cd05"
+      "typeVersion": 1
     },
     {
       "name": "Stop",
@@ -128,8 +121,7 @@
         840
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-de86b5e8"
+      "typeVersion": 1
     },
     {
       "name": "Get QB Cookie",
@@ -139,7 +131,7 @@
         360
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=http://{{$node[\"Global Variables\"].json[\"qbittorent\"][\"internalIP\"]}}:{{$node[\"Global Variables\"].json[\"qbittorent\"][\"port\"]}}/api/v2/auth/login",
         "options": {
           "fullResponse": true
         },
@@ -165,8 +157,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-b09fcd47"
+      "typeVersion": 1
     },
     {
       "name": "Get QB Cookie1",
@@ -176,7 +167,7 @@
         760
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=http://{{$node[\"Global Variables\"].json[\"qbittorent\"][\"internalIP\"]}}:{{$node[\"Global Variables\"].json[\"qbittorent\"][\"port\"]}}/api/v2/auth/login",
         "options": {
           "fullResponse": true
         },
@@ -202,8 +193,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-70aa62c0"
+      "typeVersion": 1
     },
     {
       "name": "Global Variables",
@@ -235,8 +225,7 @@
         },
         "options": {}
       },
-      "typeVersion": 1,
-      "id": "node-e1267492"
+      "typeVersion": 1
     },
     {
       "name": "Check Throttle State",
@@ -246,7 +235,7 @@
         360
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=http://{{$node[\"Global Variables\"].json[\"qbittorent\"][\"internalIP\"]}}:{{$node[\"Global Variables\"].json[\"qbittorent\"][\"port\"]}}/api/v2/transfer/speedLimitsMode",
         "options": {
           "fullResponse": true
         },
@@ -272,8 +261,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-0dfcc9c1"
+      "typeVersion": 1
     },
     {
       "name": "Check if Throttled",
@@ -294,8 +282,7 @@
           "string": []
         }
       },
-      "typeVersion": 1,
-      "id": "node-25e3634e"
+      "typeVersion": 1
     },
     {
       "name": "Do Nothing",
@@ -305,8 +292,7 @@
         260
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-9ff0c123"
+      "typeVersion": 1
     },
     {
       "name": "Check Throttle State2",
@@ -316,7 +302,7 @@
         760
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=http://{{$node[\"Global Variables\"].json[\"qbittorent\"][\"internalIP\"]}}:{{$node[\"Global Variables\"].json[\"qbittorent\"][\"port\"]}}/api/v2/transfer/speedLimitsMode",
         "options": {
           "fullResponse": true
         },
@@ -342,8 +328,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-cc4f16f4"
+      "typeVersion": 1
     },
     {
       "name": "Check if Throttled1",
@@ -364,8 +349,7 @@
           "string": []
         }
       },
-      "typeVersion": 1,
-      "id": "node-35e92d51"
+      "typeVersion": 1
     },
     {
       "name": "Do Nothing1",
@@ -375,8 +359,7 @@
         860
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-44c95d09"
+      "typeVersion": 1
     },
     {
       "name": "Throttle Connection",
@@ -386,8 +369,7 @@
         360
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-9cad5eca"
+      "typeVersion": 1
     },
     {
       "name": "Resume Downloads",
@@ -397,8 +379,7 @@
         760
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-e06ca1af"
+      "typeVersion": 1
     },
     {
       "name": "Disable Throttle",
@@ -408,7 +389,7 @@
         660
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=http://{{$node[\"Global Variables\"].json[\"qbittorent\"][\"internalIP\"]}}:{{$node[\"Global Variables\"].json[\"qbittorent\"][\"port\"]}}/api/v2/transfer/toggleSpeedLimitsMode",
         "options": {},
         "requestMethod": "POST",
         "queryParametersUi": {
@@ -432,8 +413,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-16f3927b"
+      "typeVersion": 1
     },
     {
       "name": "Enable Throttle",
@@ -443,7 +423,7 @@
         440
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=http://{{$node[\"Global Variables\"].json[\"qbittorent\"][\"internalIP\"]}}:{{$node[\"Global Variables\"].json[\"qbittorent\"][\"port\"]}}/api/v2/transfer/toggleSpeedLimitsMode",
         "options": {},
         "requestMethod": "POST",
         "queryParametersUi": {
@@ -467,55 +447,229 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-b6a9d8f7"
-    },
-    {
-      "id": "error-bee779b6",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
   "active": true,
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "connections": {},
-  "meta": {
-    "instanceId": "workflow-6c370a43",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:51.071331",
-    "updatedAt": "2025-09-29T07:07:51.071349",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Plex Automatic Throttler. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "settings": {},
+  "connections": {
+    "Play": {
+      "main": [
+        [
+          {
+            "node": "Throttle Connection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop": {
+      "main": [
+        [
+          {
+            "node": "Resume Downloads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pause": {
+      "main": [
+        [
+          {
+            "node": "Resume Downloads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume": {
+      "main": [
+        [
+          {
+            "node": "Throttle Connection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Resume",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Play",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pause",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Global Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get QB Cookie": {
+      "main": [
+        [
+          {
+            "node": "Check Throttle State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Local": {
+      "main": [
+        [
+          {
+            "node": "Don't Do Anything",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get QB Cookie1": {
+      "main": [
+        [
+          {
+            "node": "Check Throttle State2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Global Variables": {
+      "main": [
+        [
+          {
+            "node": "Check if Local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume Downloads": {
+      "main": [
+        [
+          {
+            "node": "Get QB Cookie1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Throttled": {
+      "main": [
+        [
+          {
+            "node": "Do Nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enable Throttle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Throttled1": {
+      "main": [
+        [
+          {
+            "node": "Disable Throttle",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Do Nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Throttle Connection": {
+      "main": [
+        [
+          {
+            "node": "Get QB Cookie",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Throttle State": {
+      "main": [
+        [
+          {
+            "node": "Check if Throttled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Throttle State2": {
+      "main": [
+        [
+          {
+            "node": "Check if Throttled1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

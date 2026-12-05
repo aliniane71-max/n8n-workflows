@@ -10,8 +10,7 @@
         580
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-66019e36"
+      "typeVersion": 1
     },
     {
       "name": "Create Web + Email Item",
@@ -23,8 +22,7 @@
       "parameters": {
         "functionCode": "item.website = \"https://uproc.io\";\nitem.email = \"miquel@uproc.io\";\n\nreturn item;"
       },
-      "typeVersion": 1,
-      "id": "node-d947873b"
+      "typeVersion": 1
     },
     {
       "name": "Send Email",
@@ -46,8 +44,7 @@
       "credentials": {
         "aws": "ses"
       },
-      "typeVersion": 1,
-      "id": "node-183fd16f"
+      "typeVersion": 1
     },
     {
       "name": "Generate FullPage",
@@ -57,7 +54,7 @@
         510
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Create Web + Email Item\"].json[\"website\"]}}",
         "tool": "getUrlScreenshot",
         "group": "image",
         "width": "640",
@@ -67,8 +64,7 @@
       "credentials": {
         "uprocApi": "miquel-uproc"
       },
-      "typeVersion": 1,
-      "id": "node-64e98504"
+      "typeVersion": 1
     },
     {
       "name": "Generate Screenshot",
@@ -78,7 +74,7 @@
         680
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Create Web + Email Item\"].json[\"website\"]}}",
         "tool": "getUrlScreenshot",
         "group": "image",
         "width": "640",
@@ -88,8 +84,7 @@
       "credentials": {
         "uprocApi": "miquel-uproc"
       },
-      "typeVersion": 1,
-      "id": "node-215522f5"
+      "typeVersion": 1
     },
     {
       "name": "Get File",
@@ -99,13 +94,12 @@
         510
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Generate FullPage\"].json[\"message\"][\"result\"]}}",
         "options": {},
         "responseFormat": "file",
         "allowUnauthorizedCerts": true
       },
-      "typeVersion": 1,
-      "id": "node-ea8154fd"
+      "typeVersion": 1
     },
     {
       "name": "Get File1",
@@ -115,13 +109,12 @@
         680
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Generate Screenshot\"].json[\"message\"][\"result\"]}}",
         "options": {},
         "responseFormat": "file",
         "allowUnauthorizedCerts": true
       },
-      "typeVersion": 1,
-      "id": "node-6e19f858"
+      "typeVersion": 1
     },
     {
       "name": "Merge",
@@ -133,8 +126,7 @@
       "parameters": {
         "mode": "passThrough"
       },
-      "typeVersion": 1,
-      "id": "node-af608d90"
+      "typeVersion": 1
     },
     {
       "name": "Upload Screenshot",
@@ -150,8 +142,7 @@
       "credentials": {
         "dropboxApi": "dropbox-miquel"
       },
-      "typeVersion": 1,
-      "id": "node-3eb4a970"
+      "typeVersion": 1
     },
     {
       "name": "Upload fullpage",
@@ -167,55 +158,115 @@
       "credentials": {
         "dropboxApi": "dropbox-miquel"
       },
-      "typeVersion": 1,
-      "id": "node-0ed2d693"
-    },
-    {
-      "id": "error-f503688e",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
   "active": false,
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "connections": {},
-  "meta": {
-    "instanceId": "workflow-7040e18e",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:45.044680",
-    "updatedAt": "2025-09-29T07:07:45.044686",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: screenshot. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "settings": {},
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get File": {
+      "main": [
+        [
+          {
+            "node": "Upload fullpage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get File1": {
+      "main": [
+        [
+          {
+            "node": "Upload Screenshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload fullpage": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate FullPage": {
+      "main": [
+        [
+          {
+            "node": "Get File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Screenshot": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Generate Screenshot": {
+      "main": [
+        [
+          {
+            "node": "Get File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Create Web + Email Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Web + Email Item": {
+      "main": [
+        [
+          {
+            "node": "Generate FullPage",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Screenshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

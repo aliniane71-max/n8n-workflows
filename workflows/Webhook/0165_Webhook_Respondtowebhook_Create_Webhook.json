@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "Receive Slash Command",
@@ -14,8 +15,7 @@
         "httpMethod": "POST",
         "responseMode": "responseNode"
       },
-      "typeVersion": 1,
-      "id": "node-edd36b96"
+      "typeVersion": 1
     },
     {
       "name": "Reject",
@@ -30,8 +30,7 @@
         },
         "respondWith": "noData"
       },
-      "typeVersion": 1,
-      "id": "node-05b6b58b"
+      "typeVersion": 1
     },
     {
       "name": "Set",
@@ -56,8 +55,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "node-4f943ad7"
+      "typeVersion": 1
     },
     {
       "name": "Read Command",
@@ -78,8 +76,7 @@
         "dataType": "string",
         "fallbackOutput": 3
       },
-      "typeVersion": 1,
-      "id": "node-7a71bd8a"
+      "typeVersion": 1
     },
     {
       "name": "Wrong Command Error",
@@ -93,8 +90,7 @@
         "respondWith": "json",
         "responseBody": "{\n  \"text\": \"Sorry, I didn't understand your command. You can request data deletion like so: `/gdpr delete <email>`.\"\n}"
       },
-      "typeVersion": 1,
-      "id": "node-4815a5c7"
+      "typeVersion": 1
     },
     {
       "name": "Acknowledge",
@@ -108,8 +104,7 @@
         "respondWith": "json",
         "responseBody": "{\n  \"text\": \"On it!\"\n}"
       },
-      "typeVersion": 1,
-      "id": "node-08b206fd"
+      "typeVersion": 1
     },
     {
       "name": "Empty Email?",
@@ -128,8 +123,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-1d6fb41e"
+      "typeVersion": 1
     },
     {
       "name": "Missing Email Error",
@@ -143,8 +137,7 @@
         "respondWith": "json",
         "responseBody": "{\n  \"text\": \"It looks like the user email address is missing. You can request data deletion like so: `/gdpr delete <email>`.\"\n}"
       },
-      "typeVersion": 1,
-      "id": "node-98333de1"
+      "typeVersion": 1
     },
     {
       "name": "Valid Token?",
@@ -163,8 +156,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-9cde3bb2"
+      "typeVersion": 1
     },
     {
       "name": "Paddle Data Deletion",
@@ -176,8 +168,7 @@
       "parameters": {
         "workflowId": "1231"
       },
-      "typeVersion": 1,
-      "id": "node-cc5347fc"
+      "typeVersion": 1
     },
     {
       "name": "Customer.io Data Deletion",
@@ -189,8 +180,7 @@
       "parameters": {
         "workflowId": "1237"
       },
-      "typeVersion": 1,
-      "id": "node-c80f3fc8"
+      "typeVersion": 1
     },
     {
       "name": "Zendesk Data Deletion",
@@ -202,8 +192,7 @@
       "parameters": {
         "workflowId": "1240"
       },
-      "typeVersion": 1,
-      "id": "node-1f946e15"
+      "typeVersion": 1
     },
     {
       "name": "Airtable",
@@ -220,12 +209,11 @@
       },
       "credentials": {
         "airtableApi": {
-          "id": "{{ $credentials.airtableApi.id }}",
+          "id": "12",
           "name": "mutedjam@n8n.io"
         }
       },
-      "typeVersion": 1,
-      "id": "node-791840a2"
+      "typeVersion": 1
     },
     {
       "name": "Prepare Log Entry",
@@ -237,8 +225,7 @@
       "parameters": {
         "functionCode": "let deletion_nodes = [\n  'Paddle Data Deletion',\n  'Customer.io Data Deletion',\n  'Zendesk Data Deletion'\n]\n\nconst deletion_results = deletion_nodes.map(node_name => $items(node_name)[0].json);\nconst deletion_success = deletion_results.filter(json => json.success == true).length == deletion_nodes.length;\n\nreturn [{\n  json: {\n    Result: deletion_success ? 'Done' : 'Error',\n    Notes: deletion_results.map(json => json.service + ': ' + json.message).join('\\n'),\n    Processed: new Date().toISOString()\n  }\n}];"
       },
-      "typeVersion": 1,
-      "id": "node-c389aec5"
+      "typeVersion": 1
     },
     {
       "name": "Crypto",
@@ -252,8 +239,7 @@
         "value": "={{$node[\"Set\"].json[\"email\"]}}",
         "dataPropertyName": "Email Hash"
       },
-      "typeVersion": 1,
-      "id": "node-705040c0"
+      "typeVersion": 1
     },
     {
       "name": "Respond to Slack",
@@ -263,7 +249,7 @@
         200
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Receive Slash Command\"].json[\"body\"][\"response_url\"]}}",
         "options": {},
         "requestMethod": "POST",
         "responseFormat": "string",
@@ -280,55 +266,164 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-da3252ec"
-    },
-    {
-      "id": "error-1749c682",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-fa3526ea",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:08:00.075574",
-    "updatedAt": "2025-09-29T07:08:00.075593",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Set": {
+      "main": [
+        [
+          {
+            "node": "Read Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable": {
+      "main": [
+        [
+          {
+            "node": "Respond to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acknowledge": {
+      "main": [
+        [
+          {
+            "node": "Paddle Data Deletion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Empty Email?": {
+      "main": [
+        [
+          {
+            "node": "Missing Email Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Acknowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Command": {
+      "main": [
+        [
+          {
+            "node": "Empty Email?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        null,
+        null,
+        [
+          {
+            "node": "Wrong Command Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Token?": {
+      "main": [
+        [
+          {
+            "node": "Set",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Log Entry": {
+      "main": [
+        [
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paddle Data Deletion": {
+      "main": [
+        [
+          {
+            "node": "Customer.io Data Deletion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive Slash Command": {
+      "main": [
+        [
+          {
+            "node": "Valid Token?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zendesk Data Deletion": {
+      "main": [
+        [
+          {
+            "node": "Prepare Log Entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer.io Data Deletion": {
+      "main": [
+        [
+          {
+            "node": "Zendesk Data Deletion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

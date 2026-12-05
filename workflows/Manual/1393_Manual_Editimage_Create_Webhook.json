@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "On clicking 'execute'",
@@ -8,8 +9,7 @@
         210
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-5b8ccfaf"
+      "typeVersion": 1
     },
     {
       "name": "Fetch new followers",
@@ -19,18 +19,17 @@
         210
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "https://api.twitter.com/2/users/{YOUR_USER_ID}/followers?user.fields=profile_image_url&max_results=3",
         "options": {},
-        "authentication": "{{ $credentials.headerAuth }}"
+        "authentication": "headerAuth"
       },
       "credentials": {
         "httpHeaderAuth": {
-          "id": "{{ $credentials.httpHeaderAuth.id }}",
+          "id": "2",
           "name": "Twitter Token"
         }
       },
-      "typeVersion": 1,
-      "id": "node-35dc31e9"
+      "typeVersion": 1
     },
     {
       "name": "Item Lists",
@@ -43,8 +42,7 @@
         "options": {},
         "fieldToSplitOut": "data"
       },
-      "typeVersion": 1,
-      "id": "node-65976655"
+      "typeVersion": 1
     },
     {
       "name": "Function",
@@ -56,8 +54,7 @@
       "parameters": {
         "functionCode": "const binary = {};\nfor (let i=0; i < items.length; i++) {\n binary[`data${i}`] = items[i].binary.avatar;\n}\n\nreturn [\n {\n json: {\n numIcons: items.length,\n },\n binary,\n }\n];\n"
       },
-      "typeVersion": 1,
-      "id": "node-e9563a89"
+      "typeVersion": 1
     },
     {
       "name": "Merge",
@@ -69,8 +66,7 @@
       "parameters": {
         "mode": "mergeByIndex"
       },
-      "typeVersion": 1,
-      "id": "node-42968e64"
+      "typeVersion": 1
     },
     {
       "name": "Fetching images",
@@ -80,13 +76,12 @@
         210
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$json[\"profile_image_url\"].replace('normal','400x400')}}",
         "options": {},
         "responseFormat": "file",
         "dataPropertyName": "avatar"
       },
-      "typeVersion": 1,
-      "id": "node-5ae0f030"
+      "typeVersion": 1
     },
     {
       "name": "Fetch bg",
@@ -96,13 +91,12 @@
         -40
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "{TEMPLATE_IMAGE_URL}",
         "options": {},
         "responseFormat": "file",
         "dataPropertyName": "bg"
       },
-      "typeVersion": 1,
-      "id": "node-e7fa20d6"
+      "typeVersion": 1
     },
     {
       "name": "Resize",
@@ -118,8 +112,7 @@
         "operation": "resize",
         "dataPropertyName": "avatar"
       },
-      "typeVersion": 1,
-      "id": "node-f7d16e5a"
+      "typeVersion": 1
     },
     {
       "name": "Crop",
@@ -159,8 +152,7 @@
         },
         "dataPropertyName": "avatar"
       },
-      "typeVersion": 1,
-      "id": "node-887bc8f9"
+      "typeVersion": 1
     },
     {
       "name": "Edit Image",
@@ -196,8 +188,7 @@
         },
         "dataPropertyName": "bg"
       },
-      "typeVersion": 1,
-      "id": "node-c2d6956c"
+      "typeVersion": 1
     },
     {
       "name": "Resize1",
@@ -213,8 +204,7 @@
         "operation": "resize",
         "dataPropertyName": "avatar"
       },
-      "typeVersion": 1,
-      "id": "node-502bdf9f"
+      "typeVersion": 1
     },
     {
       "name": "HTTP Request",
@@ -224,71 +214,146 @@
         110
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "https://api.twitter.com/1.1/account/update_profile_banner.json",
         "options": {
           "bodyContentType": "multipart-form-data"
         },
         "requestMethod": "POST",
-        "authentication": "{{ $credentials.oAuth1 }}",
+        "authentication": "oAuth1",
         "jsonParameters": true,
         "sendBinaryData": true,
         "binaryPropertyName": "banner:bg"
       },
       "credentials": {
         "oAuth1Api": {
-          "id": "{{ $credentials.oAuth1Api.id }}",
+          "id": "13",
           "name": "Twitter OAuth1.0"
         }
       },
-      "typeVersion": 1,
-      "id": "node-4551f282"
-    },
-    {
-      "id": "error-cb4200e6",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-34a1e386",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:49.876429",
-    "updatedAt": "2025-09-29T07:07:49.876437",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Crop": {
+      "main": [
+        [
+          {
+            "node": "Resize1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Edit Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resize": {
+      "main": [
+        [
+          {
+            "node": "Crop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resize1": {
+      "main": [
+        [
+          {
+            "node": "Function",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch bg": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Function": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Image": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Item Lists": {
+      "main": [
+        [
+          {
+            "node": "Fetching images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetching images": {
+      "main": [
+        [
+          {
+            "node": "Resize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch new followers": {
+      "main": [
+        [
+          {
+            "node": "Item Lists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Fetch new followers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }
