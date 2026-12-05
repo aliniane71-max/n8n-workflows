@@ -1,23 +1,27 @@
 # N8N Workflows API Dependencies
-# Core API Framework - Stable versions compatible with Python 3.9-3.12
-fastapi==0.109.0
-uvicorn[standard]==0.27.0
-pydantic==2.5.3
+# Pinned versions tested on Python 3.9 to 3.13 (Docker image uses 3.11).
+# All have prebuilt wheels: no Rust or C compiler needed to install.
+
+# Core API Framework
+fastapi==0.128.8
+starlette==0.49.3
+uvicorn[standard]==0.39.0
+pydantic==2.13.5
 
 # Authentication & Security
-PyJWT==2.8.0
-passlib[bcrypt]==1.7.4
-python-multipart==0.0.9
+PyJWT==2.15.1
+passlib[bcrypt]==1.9.6
+python-multipart==0.0.20
 
 # HTTP & Networking
-httpx==0.26.0
-requests==2.31.0
+httpx==0.28.1
+requests==2.32.5
 
 # Monitoring & Performance
-psutil==5.9.8
+psutil==7.2.2
 
 # Email validation
-email-validator==2.1.0
+email-validator==2.3.0
 
 # Production server
-gunicorn==21.2.0
+gunicorn==23.0.0

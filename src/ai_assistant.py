@@ -42,36 +42,36 @@ class WorkflowAssistant:
         keywords = self.extract_keywords(query)
         intent = self.detect_intent(query)
 
-        # Build search query
+        # Build search query with bound parameters (no string interpolation)
         search_terms = []
+        params: List = []
         for keyword in keywords:
-            search_terms.append(
-                f"name LIKE '%{keyword}%' OR description LIKE '%{keyword}%'"
-            )
+            search_terms.append("(name LIKE ? OR description LIKE ?)")
+            params.extend([f"%{keyword}%", f"%{keyword}%"])
 
-        where_clause = " OR ".join(search_terms) if search_terms else "1=1"
+        # Parentheses keep the intent filter applied to every keyword match
+        where_clause = f"({' OR '.join(search_terms)})" if search_terms else "1=1"
 
         # Add intent-based filtering
         if intent == "automation":
-            where_clause += (
-                " AND (trigger_type = 'Scheduled' OR trigger_type = 'Complex')"
-            )
+            where_clause += " AND trigger_type IN ('Scheduled', 'Complex')"
         elif intent == "integration":
             where_clause += " AND trigger_type = ?"
-            params.append('Webhook')
+            params.append("Webhook")
         elif intent == "manual":
             where_clause += " AND trigger_type = 'Manual'"
 
         query_sql = f"""
-            SELECT * FROM workflows 
+            SELECT * FROM workflows
             WHERE {where_clause}
-            ORDER BY 
+            ORDER BY
                 CASE WHEN active = 1 THEN 1 ELSE 2 END,
                 node_count DESC
             LIMIT ?
         """
+        params.append(limit)
 
-        cursor = conn.execute(query_sql)
+        cursor = conn.execute(query_sql, params)
         workflows = []
         for row in cursor.fetchall():
             workflow = dict(row)

@@ -18,7 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.9', '3.10', '3.11']
+        # Oldest supported, Docker image version, newest
+        python-version: ['3.9', '3.11', '3.13']
 
     steps:
     - name: Checkout code
@@ -50,6 +51,12 @@ jobs:
         flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
         # Treat all errors as warnings
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+
+    - name: Validate workflow files
+      run: python scripts/validate_workflows.py --quiet
+
+    - name: Run pytest
+      run: python -m pytest
 
     - name: Test application startup
       run: |
