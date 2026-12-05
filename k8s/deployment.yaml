@@ -1,3 +1,5 @@
+# Stateless, read-only pods: the search index is baked into the image, so
+# replicas share nothing and scale horizontally without coordination.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -8,6 +10,7 @@ metadata:
     app.kubernetes.io/component: backend
 spec:
   replicas: 2
+  revisionHistoryLimit: 5
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -23,85 +26,92 @@ spec:
         app.kubernetes.io/name: n8n-workflows-docs
         app.kubernetes.io/component: backend
     spec:
+      automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
-        runAsUser: 1000
-        runAsGroup: 1000
-        fsGroup: 1000
+        runAsUser: 1001   # matches the Dockerfile user
+        runAsGroup: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: n8n-workflows-docs
       containers:
       - name: workflows-docs
-        image: ghcr.io/sahiixx/n8n-workflows-1:latest
-        imagePullPolicy: Always
+        # Image built and pushed by .github/workflows/ci-cd.yml.
+        # Production: pin an immutable tag (sha-<commit>) or a digest, never :latest.
+        image: ghcr.io/aliniane71-max/n8n-workflows:main
+        imagePullPolicy: IfNotPresent
         ports:
-        - containerPort: 8000
+        - name: http
+          containerPort: 8000
           protocol: TCP
         envFrom:
         - configMapRef:
             name: workflows-docs-config
-        - secretRef:
-            name: workflows-docs-secrets
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: ["ALL"]
         resources:
           requests:
-            memory: "256Mi"
-            cpu: "250m"
+            cpu: "100m"
+            memory: "128Mi"
           limits:
-            memory: "512Mi"
-            cpu: "500m"
-        livenessProbe:
-          httpGet:
-            path: /api/stats
-            port: 8000
-          initialDelaySeconds: 30
-          periodSeconds: 30
-          timeoutSeconds: 10
-          failureThreshold: 3
+            memory: "384Mi"
+        startupProbe:
+          httpGet: {path: /ready, port: http}
+          periodSeconds: 2
+          failureThreshold: 30
         readinessProbe:
-          httpGet:
-            path: /api/stats
-            port: 8000
-          initialDelaySeconds: 5
-          periodSeconds: 5
-          timeoutSeconds: 5
+          httpGet: {path: /ready, port: http}
+          periodSeconds: 10
+          timeoutSeconds: 3
+        livenessProbe:
+          httpGet: {path: /health, port: http}
+          periodSeconds: 20
+          timeoutSeconds: 3
           failureThreshold: 3
         volumeMounts:
-        - name: database-storage
-          mountPath: /app/database
-        - name: logs-storage
-          mountPath: /app/logs
+        - name: tmp
+          mountPath: /tmp
       volumes:
-      - name: database-storage
-        persistentVolumeClaim:
-          claimName: workflows-docs-database
-      - name: logs-storage
-        persistentVolumeClaim:
-          claimName: workflows-docs-logs
+      - name: tmp
+        emptyDir:
+          sizeLimit: 64Mi
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
+apiVersion: policy/v1
+kind: PodDisruptionBudget
 metadata:
-  name: workflows-docs-database
+  name: workflows-docs
   namespace: n8n-workflows
-  labels:
-    app.kubernetes.io/name: n8n-workflows-docs
 spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 1Gi
-  storageClassName: standard
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: n8n-workflows-docs
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
 metadata:
-  name: workflows-docs-logs
+  name: workflows-docs
   namespace: n8n-workflows
-  labels:
-    app.kubernetes.io/name: n8n-workflows-docs
 spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 2Gi
-  storageClassName: standard
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: workflows-docs
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70

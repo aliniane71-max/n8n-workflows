@@ -30,6 +30,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       serviceAccountName: {{ include "workflows-docs.serviceAccountName" . }}
+      automountServiceAccountToken: false
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       containers:
@@ -58,6 +59,8 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
+            - name: tmp
+              mountPath: /tmp
             {{- if .Values.persistence.database.enabled }}
             - name: database-storage
               mountPath: /app/database
@@ -67,6 +70,9 @@ spec:
               mountPath: /app/logs
             {{- end }}
       volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
         {{- if .Values.persistence.database.enabled }}
         - name: database-storage
           persistentVolumeClaim:

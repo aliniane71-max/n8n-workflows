@@ -1,19 +1,33 @@
+# Production-like local run:   docker compose up --build
+# With HTTPS reverse proxy:      docker compose --profile production up -d
+#
+# The image is immutable: workflows and the search index are baked in at build
+# time, so there is no database volume (a volume would keep serving a stale
+# index after an image upgrade).
+
 services:
-  # N8N Workflows Documentation Service
   workflows-docs:
     image: workflows-doc:latest
     build:
       context: .
       dockerfile: Dockerfile
+      target: runtime
     container_name: n8n-workflows-docs
     ports:
-      - "8000:8000"
-    volumes:
-      - workflows-db:/app/database
-      - workflows-logs:/app/logs
+      # Localhost only: public traffic must go through the reverse proxy
+      - "127.0.0.1:8000:8000"
     environment:
       - ENVIRONMENT=production
       - LOG_LEVEL=info
+      - WEB_CONCURRENCY=2
+      - FORWARDED_ALLOW_IPS=*  # only the proxy can reach the container on this network
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped
     networks:
       - workflows-network
@@ -22,26 +36,29 @@ services:
       - "traefik.http.routers.workflows-docs.rule=Host(`localhost`)"
       - "traefik.http.services.workflows-docs.loadbalancer.server.port=8000"
 
-  # Optional: Traefik reverse proxy for production
+  # HTTPS reverse proxy (profile "production")
   reverse-proxy:
-    image: traefik:v2.10
+    image: traefik:v2.11
     command:
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
       - "--entrypoints.websecure.address=:443"
-      - "--api.dashboard=true"
-      - "--api.insecure=true"
+      # No --api.insecure: the dashboard would be public and unauthenticated
       - "--certificatesresolvers.myresolver.acme.tlschallenge=true"
-      - "--certificatesresolvers.myresolver.acme.email=admin@example.com"
+      - "--certificatesresolvers.myresolver.acme.email=${ACME_EMAIL:-admin@example.com}"
       - "--certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json"
     ports:
       - "80:80"
       - "443:443"
-      - "8080:8080"  # Traefik dashboard
     volumes:
+      # Read-only socket still grants Docker API access; for hardened hosts put a
+      # docker-socket-proxy in front of it.
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./letsencrypt:/letsencrypt
+    security_opt:
+      - no-new-privileges:true
     networks:
       - workflows-network
     profiles:
@@ -50,7 +67,3 @@ services:
 networks:
   workflows-network:
     driver: bridge
-
-volumes:
-  workflows-db:
-  workflows-logs:

@@ -34,19 +34,17 @@ jobs:
       uses: actions/cache@v5
       with:
         path: ~/.cache/pip
-        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+        key: ${{ runner.os }}-pip-${{ hashFiles('requirements*.txt') }}
         restore-keys: |
           ${{ runner.os }}-pip-
 
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        pip install pytest pytest-asyncio httpx
+        pip install -r requirements-dev.txt
 
     - name: Lint with flake8
       run: |
-        pip install flake8
         # Stop the build if there are Python syntax errors or undefined names
         flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
         # Treat all errors as warnings
@@ -60,31 +58,29 @@ jobs:
 
     - name: Test application startup
       run: |
-        # Start server in background with CI mode (skips indexing)
-        timeout 30 python run.py --host 127.0.0.1 --port 8001 --skip-index &
+        python -m catalog index
+        python -m catalog serve --host 127.0.0.1 --port 8001 &
         SERVER_PID=$!
-
-        # Wait for server to be ready (max 20 seconds)
-        echo "Waiting for server to start..."
-        for i in {1..20}; do
-          if curl -f http://127.0.0.1:8001/api/stats 2>/dev/null; then
-            echo "Server is ready!"
-            break
-          fi
-          if [ $i -eq 20 ]; then
-            echo "Server failed to start within 20 seconds"
-            exit 1
-          fi
-          echo "Attempt $i/20..."
+        for i in $(seq 1 20); do
+          curl -fsS http://127.0.0.1:8001/ready && break
+          [ "$i" -eq 20 ] && { echo "Server not ready after 20s"; exit 1; }
           sleep 1
         done
-
-        # Clean up
+        curl -fsS "http://127.0.0.1:8001/api/workflows?q=telegram&per_page=1" > /dev/null
         kill $SERVER_PID 2>/dev/null || true
 
-    - name: Test Docker build
+    - name: Test Docker image (build, read-only run, smoke test)
       run: |
-        docker build -t test-image:latest .
+        docker build --target runtime -t test-image:latest .
+        docker run -d --name smoke --read-only --tmpfs /tmp --cap-drop ALL \
+          --security-opt no-new-privileges -p 127.0.0.1:8002:8000 test-image:latest
+        for i in $(seq 1 30); do
+          curl -fsS http://127.0.0.1:8002/ready && break
+          [ "$i" -eq 30 ] && { docker logs smoke; exit 1; }
+          sleep 1
+        done
+        curl -fsS http://127.0.0.1:8002/api/stats
+        docker rm -f smoke
 
   security:
     name: Security Scan
