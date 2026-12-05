@@ -1,6 +1,5 @@
-"""Shared pytest fixtures: a throwaway, fully indexed database and an API client."""
+"""Shared fixtures: a throwaway index built from the real collection, and API clients."""
 
-import os
 import sys
 from pathlib import Path
 
@@ -10,26 +9,29 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+from catalog.api.app import create_app  # noqa: E402
+from catalog.config import Settings  # noqa: E402
+
 
 @pytest.fixture(scope="session")
-def indexed_db_path(tmp_path_factory):
-    """Index every workflow into a temporary SQLite file (takes about 1 second)."""
+def settings(tmp_path_factory) -> Settings:
     db_path = tmp_path_factory.mktemp("db") / "workflows.db"
-    os.environ["WORKFLOW_DB_PATH"] = str(db_path)
-    os.chdir(REPO_ROOT)  # the indexer reads the relative "workflows" folder
-
-    from workflow_db import WorkflowDatabase
-
-    WorkflowDatabase(str(db_path)).index_all_workflows(force_reindex=True)
-    return db_path
+    return Settings.from_env(
+        db_path=db_path,
+        auto_index=True,  # builds the index from workflows/ (about one second)
+        rate_limit_per_minute=0,
+        log_level="WARNING",
+    )
 
 
 @pytest.fixture(scope="session")
-def client(indexed_db_path):
-    """FastAPI test client bound to the temporary database."""
+def client(settings):
     from fastapi.testclient import TestClient
 
-    import api_server
-
-    with TestClient(api_server.app) as test_client:
+    with TestClient(create_app(settings)) as test_client:
         yield test_client
+
+
+@pytest.fixture(scope="session")
+def workflow_files():
+    return sorted((REPO_ROOT / "workflows").rglob("*.json"))

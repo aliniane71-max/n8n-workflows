@@ -18,6 +18,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -97,12 +98,19 @@ def validate_workflow(data) -> Tuple[List[str], List[str]]:
     return errors, warnings
 
 
+FILENAME_RE = re.compile(r"^[A-Za-z0-9_\-]{1,200}\.json$")  # same rule as the API
+
+
 def validate_file(path: Path) -> Tuple[List[str], List[str]]:
+    name_errors = []
+    if not FILENAME_RE.fullmatch(path.name):
+        name_errors.append("file name must match [A-Za-z0-9_-]+.json (the API cannot serve it otherwise)")
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        return [f"cannot parse: {exc}"], []
-    return validate_workflow(data)
+        return name_errors + [f"cannot parse: {exc}"], []
+    errors, warnings = validate_workflow(data)
+    return name_errors + errors, warnings
 
 
 def main(argv: List[str] = None) -> int:

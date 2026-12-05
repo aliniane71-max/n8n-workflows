@@ -69,7 +69,7 @@ def generate_static_search_index(db_path: str, output_dir: str) -> Dict[str, Any
             "tags": workflow["tags"],
             "category": category,
             "searchable_text": searchable_text,
-            "download_url": f"https://raw.githubusercontent.com/Zie619/n8n-workflows/main/workflows/{extract_folder_from_filename(workflow['filename'])}/{workflow['filename']}",
+            "download_url": f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'Zie619/n8n-workflows')}/main/workflows/{extract_folder_from_filename(workflow['filename'])}/{workflow['filename']}",
         }
         search_workflows.append(search_workflow)
 
