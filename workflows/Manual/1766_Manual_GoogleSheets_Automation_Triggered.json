@@ -1,25 +1,11 @@
 {
   "id": "Xx4zOjRFLI8W9PiC",
   "meta": {
-    "instanceId": "workflow-ff65467f",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:50.138097",
-    "updatedAt": "2025-09-29T07:07:50.138172",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "481a48d2941aac0cf9462ce6b93b63097e0c030779c473519ff7c167c8bed8f7",
+    "templateCredsSetupCompleted": true
   },
   "name": "Analyze Reddit Posts with AI to Identify Business Opportunities",
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
+  "tags": [],
   "nodes": [
     {
       "id": "52bdf7eb-ee1a-43c5-a0ad-199283003892",
@@ -30,13 +16,12 @@
         -640
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "notes": "This manualTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "e9a000b6-2f35-4928-a8d8-aa2d8cc27513",
       "name": "OpenAI Chat Model",
-      "type": "n8n-nodes-base.noOp",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "position": [
         -360,
         -760
@@ -56,13 +41,12 @@
           "name": "OpenAi account"
         }
       },
-      "typeVersion": 1.2,
-      "notes": "This lmChatOpenAi node performs automated tasks as part of the workflow."
+      "typeVersion": 1.2
     },
     {
       "id": "cd38a8b6-1369-4209-a80e-9e9949df49c0",
       "name": "OpenAI Chat Model1",
-      "type": "n8n-nodes-base.noOp",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "position": [
         680,
         -1080
@@ -81,13 +65,12 @@
           "name": "OpenAi account"
         }
       },
-      "typeVersion": 1.2,
-      "notes": "This lmChatOpenAi node performs automated tasks as part of the workflow."
+      "typeVersion": 1.2
     },
     {
       "id": "4749ca62-6061-4dc0-8f1a-b0e995bb3d0f",
       "name": "OpenAI Chat Model2",
-      "type": "n8n-nodes-base.noOp",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "position": [
         640,
         -220
@@ -106,13 +89,12 @@
           "name": "OpenAi account"
         }
       },
-      "typeVersion": 1.2,
-      "notes": "This lmChatOpenAi node performs automated tasks as part of the workflow."
+      "typeVersion": 1.2
     },
     {
       "id": "ed68c267-9716-4930-b210-d1f1ae89d8c8",
       "name": "Post Sentiment Analysis",
-      "type": "n8n-nodes-base.noOp",
+      "type": "@n8n/n8n-nodes-langchain.sentimentAnalysis",
       "position": [
         740,
         -400
@@ -121,8 +103,7 @@
         "options": {},
         "inputText": "={{ $json.postcontent }}"
       },
-      "typeVersion": 1,
-      "notes": "This sentimentAnalysis node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "2e651e62-00dd-4f0d-a8bc-ce4d8b9fa1d7",
@@ -145,8 +126,7 @@
           "name": "Gmail account"
         }
       },
-      "typeVersion": 2.1,
-      "notes": "This gmail node performs automated tasks as part of the workflow."
+      "typeVersion": 2.1
     },
     {
       "id": "29d478d2-43d4-467a-89c2-8c97ea6e245c",
@@ -169,8 +149,7 @@
           "name": "Gmail account"
         }
       },
-      "typeVersion": 2.1,
-      "notes": "This gmail node performs automated tasks as part of the workflow."
+      "typeVersion": 2.1
     },
     {
       "id": "c289805f-5246-4f3a-9052-48c426da8ce0",
@@ -193,13 +172,12 @@
           "name": "Gmail account"
         }
       },
-      "typeVersion": 2.1,
-      "notes": "This gmail node performs automated tasks as part of the workflow."
+      "typeVersion": 2.1
     },
     {
       "id": "00d17970-3195-4290-bb02-9956f31ecc8f",
       "name": "Find Proper Solutions",
-      "type": "n8n-nodes-base.noOp",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
       "position": [
         840,
         -1040
@@ -226,13 +204,12 @@
           "name": "OpenAi account"
         }
       },
-      "typeVersion": 1.8,
-      "notes": "This openAi node performs automated tasks as part of the workflow."
+      "typeVersion": 1.8
     },
     {
       "id": "9bcbd874-5eed-47ce-9714-1aec71537fe2",
       "name": "Post Summarization",
-      "type": "n8n-nodes-base.noOp",
+      "type": "@n8n/n8n-nodes-langchain.chainSummarization",
       "position": [
         760,
         -1280
@@ -240,8 +217,7 @@
       "parameters": {
         "options": {}
       },
-      "typeVersion": 2,
-      "notes": "This chainSummarization node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "60991de9-ad29-484c-9233-966cc1980a03",
@@ -256,8 +232,7 @@
         "options": {},
         "combineBy": "combineByPosition"
       },
-      "typeVersion": 3,
-      "notes": "This merge node performs automated tasks as part of the workflow."
+      "typeVersion": 3
     },
     {
       "id": "f78fbea9-5f7f-4a88-bde1-7c3f01613892",
@@ -271,7 +246,7 @@
         "columns": {
           "value": {
             "Upvotes": "={{ $json.upvotes }}",
-            "Post_url": "{{ $env.BASE_URL }}",
+            "Post_url": "={{ $json.url }}",
             "Post_date": "={{ $json.date }}",
             "Post_summary": "={{ $json.response.text }}",
             "Post_solution": "={{ $json.message.content }}",
@@ -362,7 +337,7 @@
           "__rl": true,
           "mode": "list",
           "value": "gid=0",
-          "cachedResultUrl": "{{ $env.WEBHOOK_URL }}",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1C8grVByPo3osYiV5X1pWhEUR9NhBXJGXBE75wC5o6rE/edit#gid=0",
           "cachedResultName": "sheet1"
         },
         "documentId": {
@@ -377,8 +352,7 @@
           "name": "Google Sheets account"
         }
       },
-      "typeVersion": 4.5,
-      "notes": "This googleSheets node performs automated tasks as part of the workflow."
+      "typeVersion": 4.5
     },
     {
       "id": "a0259ed2-0615-4e92-9e7e-cbff8c5bc0ce",
@@ -394,8 +368,7 @@
         "combineBy": "combineByPosition",
         "numberInputs": 3
       },
-      "typeVersion": 3,
-      "notes": "This merge node performs automated tasks as part of the workflow."
+      "typeVersion": 3
     },
     {
       "id": "b7326fd0-5379-42ac-b355-ef6c3c1790f9",
@@ -447,8 +420,7 @@
           ]
         }
       },
-      "typeVersion": 2.2,
-      "notes": "This if node performs automated tasks as part of the workflow."
+      "typeVersion": 2.2
     },
     {
       "id": "11c45f28-97c0-4087-975c-651f27438956",
@@ -482,8 +454,7 @@
           ]
         }
       },
-      "typeVersion": 2.2,
-      "notes": "This if node performs automated tasks as part of the workflow."
+      "typeVersion": 2.2
     },
     {
       "id": "efede239-eff5-4e38-b40d-3cefea040644",
@@ -530,13 +501,12 @@
           ]
         }
       },
-      "typeVersion": 3.4,
-      "notes": "This set node performs automated tasks as part of the workflow."
+      "typeVersion": 3.4
     },
     {
       "id": "1a99fdaa-6857-4210-a695-71ce531c1fa0",
       "name": "Analysis Content  By AI",
-      "type": "n8n-nodes-base.noOp",
+      "type": "@n8n/n8n-nodes-langchain.agent",
       "position": [
         -460,
         -940
@@ -547,8 +517,7 @@
         "options": {},
         "promptType": "define"
       },
-      "typeVersion": 1.7,
-      "notes": "This agent node performs automated tasks as part of the workflow."
+      "typeVersion": 1.7
     },
     {
       "id": "72b30080-e1f2-48b4-b816-ff43542cc6f1",
@@ -560,7 +529,7 @@
       ],
       "parameters": {
         "limit": 20,
-        "keyword": "YOUR_CREDENTIAL_HERE",
+        "keyword": "looking for a solution",
         "operation": "search",
         "subreddit": "=smallbusiness",
         "additionalFields": {
@@ -573,8 +542,7 @@
           "name": "Reddit account "
         }
       },
-      "typeVersion": 1,
-      "notes": "This reddit node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "c4ecb9ec-4895-4b41-ba7e-185e3769ce41",
@@ -589,8 +557,7 @@
         "height": 440,
         "content": "# Data Collection\n## Retrieves recent popular posts from specified Reddit communities\n## Filters content by engagement metrics and keywords"
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "49735ff9-7f15-4050-9c46-6c13666479bd",
@@ -605,8 +572,7 @@
         "height": 660,
         "content": "# Post Sentiment Analysis\n## "
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "17048a9e-6080-406e-a4e7-5d57406576e1",
@@ -622,8 +588,7 @@
         "height": 680,
         "content": "# Analysis Content\n## Emerging market needs\n## Underserved customer demands"
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "5a412abc-3866-44ba-9ab0-8cc0a3e012f2",
@@ -639,22 +604,7 @@
         "height": 640,
         "content": "# Insight Generation And Output \n## Generates executive summaries of key opportunities\n## Consolidates findings in Google Sheets"
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-e4d0ba8f",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
   "active": false,
@@ -662,7 +612,7 @@
     "Merge Input": [
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1iqletb/need_help_and_advice_for_a_business_name_idea/",
           "date": "2025-02-16T13:42:12.000+08:00",
           "output": "yes",
           "upvotes": "4",
@@ -672,7 +622,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1iob5ez/business_acquisition_loan_what_are_my_odds_what/",
           "date": "2025-02-13T12:34:29.000+08:00",
           "output": "yes",
           "upvotes": "3",
@@ -682,7 +632,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1ikcdi5/seeking_a_reliable_alternative_to_stripe_for/",
           "date": "2025-02-08T10:09:44.000+08:00",
           "output": "yes",
           "upvotes": "3",
@@ -692,7 +642,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1ibkmzd/business_number_being_used_to_spam_call_people/",
           "date": "2025-01-28T05:28:30.000+08:00",
           "output": "yes",
           "upvotes": "7",
@@ -702,7 +652,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1i43orw/im_a_small_business_owner_which_software_should_i/",
           "date": "2025-01-18T17:06:49.000+08:00",
           "output": "yes",
           "upvotes": "38",
@@ -712,7 +662,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1i1euah/small_business_automation_can_someone_help_me/",
           "date": "2025-01-15T03:54:19.000+08:00",
           "output": "yes",
           "upvotes": "3",
@@ -722,7 +672,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1hzlhcg/customer_emailcommunication_tracker/",
           "date": "2025-01-12T20:17:33.000+08:00",
           "output": "yes",
           "upvotes": "3",
@@ -732,7 +682,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1hyzgts/had_a_customer_fire_themselves_and_it_felt_good/",
           "date": "2025-01-12T00:24:35.000+08:00",
           "output": "yes",
           "upvotes": "57",
@@ -742,11 +692,11 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1hnqv0q/attention_business_owners_using_benchco/",
           "date": "2024-12-28T06:31:18.000+08:00",
           "output": "yes",
           "upvotes": "8",
-          "postcontent": "You may have seen in your email that [Bench.co]({{ $env.WEBHOOK_URL }} is closing its doors for bookkeeping services. They are giving business owners until **March 7th, 2025**, at **5 PM** ET to download their financial data.\n\nDon't wait until the last minute! This is absolutely critical - your financial data is too important to risk losing. The timing couldn't be worse in the middle of the holidays and so close to year-end... and the lack of advance warning is frustrating.\n\nI know this situation will leave many business owners scrambling for a new bookkeeping solution. But don’t stress—there are excellent alternatives out there that can serve you even better!\n\nI primarily wanted to make this post to alert people of the closure (in case you missed the email) and encourage everyone to secure their data ASAP. If you're looking for a reliable path forward, I'd recommend exploring smaller firms or individual remote bookkeepers. Many offer highly personalized services at a wide range of prices - with services often far better quality than Bench.\n\nI'm not here to promote my business, but if you're feeling overwhelmed or don't know where to start, I'm happy to chat and share advice based on my experience running a remote bookkeeping and accounting firm. At the end of the day, I hope all Bench clients find a bookkeeping service that's a better fit: personalized, reliable, and capable of supporting your business long-term.\n\n  \nTo add a question and make sure I'm following the sub rules: \n\nWhat are you currently doing for your bookkeeping and accounting? How did you find that solution and what do you wish was different about it?",
+          "postcontent": "You may have seen in your email that [Bench.co](http://Bench.co) is closing its doors for bookkeeping services. They are giving business owners until **March 7th, 2025**, at **5 PM** ET to download their financial data.\n\nDon't wait until the last minute! This is absolutely critical - your financial data is too important to risk losing. The timing couldn't be worse in the middle of the holidays and so close to year-end... and the lack of advance warning is frustrating.\n\nI know this situation will leave many business owners scrambling for a new bookkeeping solution. But don’t stress—there are excellent alternatives out there that can serve you even better!\n\nI primarily wanted to make this post to alert people of the closure (in case you missed the email) and encourage everyone to secure their data ASAP. If you're looking for a reliable path forward, I'd recommend exploring smaller firms or individual remote bookkeepers. Many offer highly personalized services at a wide range of prices - with services often far better quality than Bench.\n\nI'm not here to promote my business, but if you're feeling overwhelmed or don't know where to start, I'm happy to chat and share advice based on my experience running a remote bookkeeping and accounting firm. At the end of the day, I hope all Bench clients find a bookkeeping service that's a better fit: personalized, reliable, and capable of supporting your business long-term.\n\n  \nTo add a question and make sure I'm following the sub rules: \n\nWhat are you currently doing for your bookkeeping and accounting? How did you find that solution and what do you wish was different about it?",
           "subreddit_subscribers": 1944498
         }
       }
@@ -754,7 +704,7 @@
     "Merge 3 Inputs": [
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1iqletb/need_help_and_advice_for_a_business_name_idea/",
           "date": "2025-02-16T13:42:12.000+08:00",
           "index": 0,
           "output": "yes",
@@ -775,7 +725,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1iob5ez/business_acquisition_loan_what_are_my_odds_what/",
           "date": "2025-02-13T12:34:29.000+08:00",
           "index": 0,
           "output": "yes",
@@ -796,7 +746,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1ikcdi5/seeking_a_reliable_alternative_to_stripe_for/",
           "date": "2025-02-08T10:09:44.000+08:00",
           "index": 0,
           "output": "yes",
@@ -817,7 +767,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1ibkmzd/business_number_being_used_to_spam_call_people/",
           "date": "2025-01-28T05:28:30.000+08:00",
           "index": 0,
           "output": "yes",
@@ -838,7 +788,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1i43orw/im_a_small_business_owner_which_software_should_i/",
           "date": "2025-01-18T17:06:49.000+08:00",
           "index": 0,
           "output": "yes",
@@ -859,7 +809,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1i1euah/small_business_automation_can_someone_help_me/",
           "date": "2025-01-15T03:54:19.000+08:00",
           "index": 0,
           "output": "yes",
@@ -880,7 +830,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1hzlhcg/customer_emailcommunication_tracker/",
           "date": "2025-01-12T20:17:33.000+08:00",
           "index": 0,
           "output": "yes",
@@ -901,7 +851,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1hyzgts/had_a_customer_fire_themselves_and_it_felt_good/",
           "date": "2025-01-12T00:24:35.000+08:00",
           "index": 0,
           "output": "yes",
@@ -922,7 +872,7 @@
       },
       {
         "json": {
-          "url": "{{ $env.WEBHOOK_URL }}",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1hnqv0q/attention_business_owners_using_benchco/",
           "date": "2024-12-28T06:31:18.000+08:00",
           "index": 0,
           "output": "yes",
@@ -936,7 +886,7 @@
           "response": {
             "text": "Bench.co is closing its bookkeeping services, giving clients until March 7, 2025, to download their financial data. Business owners are encouraged to act quickly to secure their data and explore alternative bookkeeping solutions, such as smaller firms or individual remote bookkeepers that may offer more personalized services. The author is willing to provide advice to those feeling overwhelmed by the transition. Additionally, a discussion is prompted about current bookkeeping solutions and desired improvements."
           },
-          "postcontent": "You may have seen in your email that [Bench.co]({{ $env.WEBHOOK_URL }} is closing its doors for bookkeeping services. They are giving business owners until **March 7th, 2025**, at **5 PM** ET to download their financial data.\n\nDon't wait until the last minute! This is absolutely critical - your financial data is too important to risk losing. The timing couldn't be worse in the middle of the holidays and so close to year-end... and the lack of advance warning is frustrating.\n\nI know this situation will leave many business owners scrambling for a new bookkeeping solution. But don’t stress—there are excellent alternatives out there that can serve you even better!\n\nI primarily wanted to make this post to alert people of the closure (in case you missed the email) and encourage everyone to secure their data ASAP. If you're looking for a reliable path forward, I'd recommend exploring smaller firms or individual remote bookkeepers. Many offer highly personalized services at a wide range of prices - with services often far better quality than Bench.\n\nI'm not here to promote my business, but if you're feeling overwhelmed or don't know where to start, I'm happy to chat and share advice based on my experience running a remote bookkeeping and accounting firm. At the end of the day, I hope all Bench clients find a bookkeeping service that's a better fit: personalized, reliable, and capable of supporting your business long-term.\n\n  \nTo add a question and make sure I'm following the sub rules: \n\nWhat are you currently doing for your bookkeeping and accounting? How did you find that solution and what do you wish was different about it?",
+          "postcontent": "You may have seen in your email that [Bench.co](http://Bench.co) is closing its doors for bookkeeping services. They are giving business owners until **March 7th, 2025**, at **5 PM** ET to download their financial data.\n\nDon't wait until the last minute! This is absolutely critical - your financial data is too important to risk losing. The timing couldn't be worse in the middle of the holidays and so close to year-end... and the lack of advance warning is frustrating.\n\nI know this situation will leave many business owners scrambling for a new bookkeeping solution. But don’t stress—there are excellent alternatives out there that can serve you even better!\n\nI primarily wanted to make this post to alert people of the closure (in case you missed the email) and encourage everyone to secure their data ASAP. If you're looking for a reliable path forward, I'd recommend exploring smaller firms or individual remote bookkeepers. Many offer highly personalized services at a wide range of prices - with services often far better quality than Bench.\n\nI'm not here to promote my business, but if you're feeling overwhelmed or don't know where to start, I'm happy to chat and share advice based on my experience running a remote bookkeeping and accounting firm. At the end of the day, I hope all Bench clients find a bookkeeping service that's a better fit: personalized, reliable, and capable of supporting your business long-term.\n\n  \nTo add a question and make sure I'm following the sub rules: \n\nWhat are you currently doing for your bookkeeping and accounting? How did you find that solution and what do you wish was different about it?",
           "finish_reason": "stop",
           "subreddit_subscribers": 1944498
         }
@@ -944,75 +894,202 @@
     ]
   },
   "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
+    "executionOrder": "v1"
   },
   "versionId": "c78fd7b7-d3e4-48f2-9f82-81ff71ef49a7",
   "connections": {
-    "e9a000b6-2f35-4928-a8d8-aa2d8cc27513": {
+    "Get Posts": {
       "main": [
         [
           {
-            "node": "error-handler-e9a000b6-2f35-4928-a8d8-aa2d8cc27513-df28edd8",
+            "node": "Filter Posts By Features",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "cd38a8b6-1369-4209-a80e-9e9949df49c0": {
+    "Merge Input": {
       "main": [
         [
           {
-            "node": "error-handler-cd38a8b6-1369-4209-a80e-9e9949df49c0-cae602ba",
+            "node": "Filter Posts By Content",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "4749ca62-6061-4dc0-8f1a-b0e995bb3d0f": {
+    "Merge 3 Inputs": {
       "main": [
         [
           {
-            "node": "error-handler-4749ca62-6061-4dc0-8f1a-b0e995bb3d0f-9dc0536e",
+            "node": "Output The Results",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "00d17970-3195-4290-bb02-9956f31ecc8f": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analysis Content  By AI",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Key Fields": {
       "main": [
         [
           {
-            "node": "error-handler-00d17970-3195-4290-bb02-9956f31ecc8f-52346888",
+            "node": "Merge Input",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Analysis Content  By AI",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "f78fbea9-5f7f-4a88-bde1-7c3f01613892": {
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Post Summarization",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Post Sentiment Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output The Results": {
+      "main": [
+        []
+      ]
+    },
+    "Post Summarization": {
       "main": [
         [
           {
-            "node": "error-handler-f78fbea9-5f7f-4a88-bde1-7c3f01613892-a8453a6f",
+            "node": "Merge 3 Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Proper Solutions": {
+      "main": [
+        [
+          {
+            "node": "Merge 3 Inputs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Analysis Content  By AI": {
+      "main": [
+        [
+          {
+            "node": "Merge Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Posts By Content": {
+      "main": [
+        [
+          {
+            "node": "Post Summarization",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Find Proper Solutions",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge 3 Inputs",
+            "type": "main",
+            "index": 2
+          },
+          {
+            "node": "Post Sentiment Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Sentiment Analysis": {
+      "main": [
+        [
+          {
+            "node": "Positive Posts Draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Neutral  Posts Draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Negative  Posts Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Posts By Features": {
+      "main": [
+        [
+          {
+            "node": "Select Key Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Posts",
             "type": "main",
             "index": 0
           }
         ]
       ]
     }
-  },
-  "description": "Automated workflow: Analyze Reddit Posts with AI to Identify Business Opportunities. This workflow integrates 14 different services: stickyNote, agent, merge, reddit, set. It contains 27 nodes and follows best practices for error handling and security.",
-  "notes": "Excellent quality workflow: Analyze Reddit Posts with AI to Identify Business Opportunities. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  }
 }

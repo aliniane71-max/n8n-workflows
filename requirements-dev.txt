@@ -1,0 +1,5 @@
+# Tests and lint. Not installed in the production image.
+-r requirements.txt
+httpx==0.28.1        # FastAPI TestClient
+pytest==8.4.2
+flake8==7.3.0

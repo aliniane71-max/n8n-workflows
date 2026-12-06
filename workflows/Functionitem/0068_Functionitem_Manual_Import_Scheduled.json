@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "On clicking 'execute'",
@@ -8,8 +9,7 @@
         170
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-e5da57f3"
+      "typeVersion": 1
     },
     {
       "name": "Merge",
@@ -21,8 +21,7 @@
       "parameters": {
         "mode": "mergeByIndex"
       },
-      "typeVersion": 1,
-      "id": "node-8abb1749"
+      "typeVersion": 1
     },
     {
       "name": "Move Binary Data",
@@ -37,8 +36,7 @@
           "useRawData": false
         }
       },
-      "typeVersion": 1,
-      "id": "node-9f8567e1"
+      "typeVersion": 1
     },
     {
       "name": "Map",
@@ -50,8 +48,7 @@
       "parameters": {
         "functionCode": "return items[0].json.data.map(item => {\n  return {json: item}\n});"
       },
-      "typeVersion": 1,
-      "id": "node-0b17bc48"
+      "typeVersion": 1
     },
     {
       "name": "Get Workflow",
@@ -62,16 +59,15 @@
         460
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=http://localhost:5678/rest/workflows/{{$node[\"Map\"].data[\"id\"]}}",
         "options": {},
-        "authentication": "{{ $credentials.basicAuth }}"
+        "authentication": "basicAuth"
       },
       "credentials": {
         "httpBasicAuth": "n8n Creds"
       },
       "notesInFlow": false,
-      "typeVersion": 1,
-      "id": "node-e2385e9d"
+      "typeVersion": 1
     },
     {
       "name": "Get Workflow List",
@@ -82,15 +78,14 @@
         320
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "http://localhost:5678/rest/workflows",
         "options": {},
-        "authentication": "{{ $credentials.basicAuth }}"
+        "authentication": "basicAuth"
       },
       "credentials": {
         "httpBasicAuth": "n8n Creds"
       },
-      "typeVersion": 1,
-      "id": "node-7a9ce6f3"
+      "typeVersion": 1
     },
     {
       "name": "FunctionItem",
@@ -102,8 +97,7 @@
       "parameters": {
         "functionCode": "item = item.data;\nreturn item;"
       },
-      "typeVersion": 1,
-      "id": "node-fd3a326c"
+      "typeVersion": 1
     },
     {
       "name": "Google Drive",
@@ -123,8 +117,7 @@
       "credentials": {
         "googleApi": "test"
       },
-      "typeVersion": 1,
-      "id": "node-24e2c225"
+      "typeVersion": 1
     },
     {
       "name": "Run Daily at 2:30am",
@@ -143,55 +136,102 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-9137d52e"
-    },
-    {
-      "id": "error-49facdfe",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-f5d3a12a",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:45.043323",
-    "updatedAt": "2025-09-29T07:07:45.043332",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Map": {
+      "main": [
+        [
+          {
+            "node": "Get Workflow",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "FunctionItem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FunctionItem": {
+      "main": [
+        [
+          {
+            "node": "Move Binary Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Workflow": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Move Binary Data": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Workflow List": {
+      "main": [
+        [
+          {
+            "node": "Map",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Daily at 2:30am": {
+      "main": [
+        [
+          {
+            "node": "Get Workflow List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Get Workflow List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

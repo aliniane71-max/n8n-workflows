@@ -1,15 +1,7 @@
 {
+  "name": "Googlesheetstrigger Workflow",
   "meta": {
-    "instanceId": "workflow-7c7ded80",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:45.509593",
-    "updatedAt": "2025-09-29T07:07:45.509602",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "b503899dfd9ae32bbf8e1f446a1f2c9b3c59f80c79b274c49b1606b7ae9579e1"
   },
   "nodes": [
     {
@@ -34,33 +26,31 @@
           "__rl": true,
           "mode": "list",
           "value": "gid=0",
-          "cachedResultUrl": "{{ $env.WEBHOOK_URL }}",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SP8Y-qffC96ZV3ueVUYWP5pjqtaycaM7Kbv5L-ztw5g/edit#gid=0",
           "cachedResultName": "Sheet1"
         },
         "documentId": {
           "__rl": true,
           "mode": "list",
           "value": "1SP8Y-qffC96ZV3ueVUYWP5pjqtaycaM7Kbv5L-ztw5g",
-          "cachedResultUrl": "{{ $env.WEBHOOK_URL }}",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SP8Y-qffC96ZV3ueVUYWP5pjqtaycaM7Kbv5L-ztw5g/edit?usp=drivesdk",
           "cachedResultName": "URL list"
         }
       },
-      "typeVersion": 1,
-      "notes": "This googleSheetsTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "39a9a0a3-13c7-4271-bca4-31848201e48b",
       "name": "Take a screenshot of a website",
-      "type": "n8n-nodes-base.noOp",
+      "type": "@custom-js/n8n-nodes-pdf-toolkit.websiteScreenshot",
       "position": [
         160,
         -20
       ],
       "parameters": {
-        "urlInput": "{{ $env.BASE_URL }}"
+        "urlInput": "={{ $json.Url }}"
       },
-      "typeVersion": 1,
-      "notes": "This websiteScreenshot node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "1dc3cb1a-99ee-4e85-b628-0f4a77149728",
@@ -82,73 +72,36 @@
           "__rl": true,
           "mode": "list",
           "value": "1oFbmzgG2fsRix45r5JtowYjAdwskJ0P6",
-          "cachedResultUrl": "{{ $env.WEBHOOK_URL }}",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1oFbmzgG2fsRix45r5JtowYjAdwskJ0P6",
           "cachedResultName": "screenshots"
         }
       },
-      "typeVersion": 3,
-      "notes": "This googleDrive node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-4b6b96c8",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 3
     }
   ],
   "pinData": {},
   "connections": {
-    "21da7bb6-6544-4756-9d0a-ab8ae21650d4": {
+    "Google Sheets Trigger": {
       "main": [
         [
           {
-            "node": "error-handler-21da7bb6-6544-4756-9d0a-ab8ae21650d4-c98920a1",
+            "node": "Take a screenshot of a website",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "1dc3cb1a-99ee-4e85-b628-0f4a77149728": {
+    "Take a screenshot of a website": {
       "main": [
         [
           {
-            "node": "error-handler-1dc3cb1a-99ee-4e85-b628-0f4a77149728-f9ee272d",
+            "node": "Store Screenshots",
             "type": "main",
             "index": 0
           }
         ]
       ]
     }
-  },
-  "name": "Googlesheetstrigger Workflow",
-  "description": "Automated workflow: Googlesheetstrigger Workflow. This workflow processes data and performs automated tasks.",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "notes": "Excellent quality workflow: Googlesheetstrigger Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  }
 }

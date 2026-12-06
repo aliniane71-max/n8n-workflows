@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "On clicking 'execute'",
@@ -8,8 +9,7 @@
         150
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-ce5259b0"
+      "typeVersion": 1
     },
     {
       "name": "dataArray",
@@ -21,8 +21,7 @@
       "parameters": {
         "functionCode": "const newItems = [];\nfor (item of items[0].json.data) {\n  newItems.push({json: item});\n}\nreturn newItems;"
       },
-      "typeVersion": 1,
-      "id": "node-46b5b34c"
+      "typeVersion": 1
     },
     {
       "name": "N8N Workflows",
@@ -32,11 +31,10 @@
         300
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "http://localhost:8443/rest/workflows",
         "options": {}
       },
-      "typeVersion": 1,
-      "id": "node-99635667"
+      "typeVersion": 1
     },
     {
       "name": "GitHub",
@@ -58,8 +56,7 @@
       },
       "typeVersion": 1,
       "continueOnFail": true,
-      "alwaysOutputData": true,
-      "id": "node-6fced56a"
+      "alwaysOutputData": true
     },
     {
       "name": "Merge",
@@ -69,8 +66,7 @@
         300
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-38585662"
+      "typeVersion": 1
     },
     {
       "name": "N8N Workflow Detail",
@@ -80,11 +76,10 @@
         460
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=http://localhost:8443/rest/workflows/{{$json[\"id\"]}}",
         "options": {}
       },
-      "typeVersion": 1,
-      "id": "node-8118aabb"
+      "typeVersion": 1
     },
     {
       "name": "github_status",
@@ -112,8 +107,7 @@
         "value1": "={{$json[\"github_status\"]}}",
         "dataType": "string"
       },
-      "typeVersion": 1,
-      "id": "node-56117a85"
+      "typeVersion": 1
     },
     {
       "name": "same",
@@ -123,8 +117,7 @@
         130
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-edcc469d"
+      "typeVersion": 1
     },
     {
       "name": "different",
@@ -134,8 +127,7 @@
         300
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-898e2367"
+      "typeVersion": 1
     },
     {
       "name": "new",
@@ -145,8 +137,7 @@
         460
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-fa58330e"
+      "typeVersion": 1
     },
     {
       "name": "GitHub Edit",
@@ -167,8 +158,7 @@
       "credentials": {
         "githubApi": "GitHub"
       },
-      "typeVersion": 1,
-      "id": "node-71c19859"
+      "typeVersion": 1
     },
     {
       "name": "GitHub Create",
@@ -188,8 +178,7 @@
       "credentials": {
         "githubApi": "GitHub"
       },
-      "typeVersion": 1,
-      "id": "node-b0b7edf0"
+      "typeVersion": 1
     },
     {
       "name": "isDiffOrNew",
@@ -201,8 +190,7 @@
       "parameters": {
         "functionCode": "// File Returned with Content\nif (Object.keys(items[0].json).includes(\"content\")) {\n  // Get JSON Objects\n  var origWorkflow = eval(\"(\"+Buffer.from(items[0].json.content, 'base64').toString()+\")\");\n  var n8nWorkflow = (items[1].json.data);\n  \n  // Order JSON Objects\n  var orderedOriginal = {}\n  var orderedActual = {}\n  \n  Object.keys(origWorkflow).sort().forEach(function(key) {\n    orderedOriginal[key] = origWorkflow[key];\n  });\n  \n  Object.keys(n8nWorkflow).sort().forEach(function(key) {\n    orderedActual[key] = n8nWorkflow[key];\n  });\n  \n  // Determine Difference\n  if ( JSON.stringify(orderedOriginal) === JSON.stringify(orderedActual) ) {\n    items[0].json.github_status = \"same\";\n    items[0].json.content_decoded = orderedOriginal;\n  } else {\n    items[0].json.github_status = \"different\";\n    items[0].json.content_decoded = orderedOriginal;\n    items[0].json.n8n_data_stringy = JSON.stringify(orderedActual, null, 2);\n  }\n// No File Returned / New Workflow\n} else {\n  // Order JSON Object\n  var n8nWorkflow = (items[1].json.data);\n  var orderedActual = {}\n  Object.keys(n8nWorkflow).sort().forEach(function(key) {\n    orderedActual[key] = n8nWorkflow[key];\n  });\n  \n  // Proper Formatting\n  items[0].json.github_status = \"new\";\n  items[0].json.n8n_data_stringy = JSON.stringify(orderedActual, null, 2);\n}\n\n// Return Items\nreturn items;"
       },
-      "typeVersion": 1,
-      "id": "node-5f1fb908"
+      "typeVersion": 1
     },
     {
       "name": "Daily @ 20:00",
@@ -221,8 +209,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-669a0838"
+      "typeVersion": 1
     },
     {
       "name": "OneAtATime",
@@ -235,8 +222,7 @@
         "options": {},
         "batchSize": 1
       },
-      "typeVersion": 1,
-      "id": "node-5ed197ef"
+      "typeVersion": 1
     },
     {
       "name": "Globals",
@@ -264,55 +250,204 @@
         },
         "options": {}
       },
-      "typeVersion": 1,
-      "id": "node-7262d1fb"
-    },
-    {
-      "id": "error-d5398d42",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-4ce7b501",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:45.118731",
-    "updatedAt": "2025-09-29T07:07:45.118748",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "new": {
+      "main": [
+        [
+          {
+            "node": "GitHub Create",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "same": {
+      "main": [
+        [
+          {
+            "node": "OneAtATime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "isDiffOrNew",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Globals": {
+      "main": [
+        [
+          {
+            "node": "N8N Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dataArray": {
+      "main": [
+        [
+          {
+            "node": "OneAtATime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "different": {
+      "main": [
+        [
+          {
+            "node": "GitHub Edit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OneAtATime": {
+      "main": [
+        [
+          {
+            "node": "GitHub",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "N8N Workflow Detail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub Edit": {
+      "main": [
+        [
+          {
+            "node": "OneAtATime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "isDiffOrNew": {
+      "main": [
+        [
+          {
+            "node": "github_status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily @ 20:00": {
+      "main": [
+        [
+          {
+            "node": "Globals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub Create": {
+      "main": [
+        [
+          {
+            "node": "OneAtATime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "N8N Workflows": {
+      "main": [
+        [
+          {
+            "node": "dataArray",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "github_status": {
+      "main": [
+        [
+          {
+            "node": "same",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "different",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "new",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "N8N Workflow Detail": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Globals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

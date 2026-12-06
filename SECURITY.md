@@ -1,5 +1,9 @@
 # Security Policy
 
+> **Décembre 2026 — v3 :** l'état à jour (constats, sévérités, actions ouvertes) est dans
+> [`SECURITY-AUDIT.md`](SECURITY-AUDIT.md). Les sections « Fixes Applied (November 2025) »
+> ci-dessous sont historiques : `/api/reindex` a depuis été supprimé et CORS limité à `GET`.
+
 ## Reporting Security Vulnerabilities
 
 If you discover a security vulnerability in this project, please report it responsibly by emailing the maintainers directly. Do not create public issues for security vulnerabilities.

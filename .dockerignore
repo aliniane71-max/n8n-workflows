@@ -121,3 +121,10 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+# Not part of the service image (runtime stage copies explicit paths anyway)
+medcards-ai/
+ai-stack/
+src/
+k8s/
+helm/
+context/*.bak

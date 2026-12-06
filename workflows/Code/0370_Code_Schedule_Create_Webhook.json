@@ -1,15 +1,7 @@
 {
+  "name": "Code Workflow",
   "meta": {
-    "instanceId": "workflow-2b3edd09",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:42.419631",
-    "updatedAt": "2025-09-29T07:07:42.419649",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "cb484ba7b742928a2048bf8829668bed5b5ad9787579adea888f05980292a4a7"
   },
   "nodes": [
     {
@@ -23,8 +15,7 @@
       "parameters": {
         "jsCode": "return [\n  {\"competitor\":\"zendesk\"},\n  {\"competitor\":\"intercom\"},\n  {\"competitor\":\"dixa\"}\n]"
       },
-      "typeVersion": 2,
-      "notes": "This code node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "ec726fe0-e85f-47b3-8cd9-05b94fc5f8ab",
@@ -38,10 +29,9 @@
         "color": 7,
         "width": 235.65210573476693,
         "height": 396.04301075268825,
-        "content": "Add your API key here\n\n1. Sign up here\n{{ $env.API_BASE_URL }}\n\n2. Get your API key\n\n3. Paste it the node"
+        "content": "Add your API key here\n\n1. Sign up here\nhttps://app.scrapingbee.com/\n\n2. Get your API key\n\n3. Paste it the node"
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "fd7b88e5-ef30-488e-803e-aec43334c41b",
@@ -54,10 +44,9 @@
       "parameters": {
         "width": 465,
         "height": 342.8125,
-        "content": "# Read me\nThis workflow monitor G2 reviews URLS. \n\nWhen a new review is published, it will: \n- trigger a Slack notification \n- record the review in Google Sheets\n\n\nTo install it, you'll need access to Slack, Google Sheets and ScrapingBee\n\n### Full guide here: {{ $env.WEBHOOK_URL }}"
+        "content": "# Read me\nThis workflow monitor G2 reviews URLS. \n\nWhen a new review is published, it will: \n- trigger a Slack notification \n- record the review in Google Sheets\n\n\nTo install it, you'll need access to Slack, Google Sheets and ScrapingBee\n\n### Full guide here: https://lempire.notion.site/Scrape-G2-reviews-with-n8n-3f46e280e8f24a68b3797f98d2fba433?pvs=4"
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "925c9ce9-1691-47bd-b184-5532cfa85da5",
@@ -76,8 +65,7 @@
           ]
         }
       },
-      "typeVersion": 1.1,
-      "notes": "This scheduleTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1.1
     },
     {
       "id": "2dc9997d-fd94-4beb-b5be-8ec16b70f060",
@@ -88,7 +76,7 @@
         800
       ],
       "parameters": {
-        "url": "{{ $env.API_BASE_URL }}",
+        "url": "https://app.scrapingbee.com/api/v1",
         "options": {
           "batching": {
             "batch": {
@@ -105,7 +93,7 @@
             },
             {
               "name": "url",
-              "value": "={{ $env.WEBHOOK_URL }}{{ $json.competitor }}/reviews?utf8=%E2%9C%93&order=most_recent "
+              "value": "=https://www.g2.com/products/{{ $json.competitor }}/reviews?utf8=%E2%9C%93&order=most_recent "
             },
             {
               "name": "premium_proxy",
@@ -122,8 +110,7 @@
           ]
         }
       },
-      "typeVersion": 4.1,
-      "notes": "This httpRequest node performs automated tasks as part of the workflow."
+      "typeVersion": 4.1
     },
     {
       "id": "b7472e8d-5abb-489b-bf32-5d36e7bce5cc",
@@ -139,7 +126,7 @@
         "extractionValues": {
           "values": [
             {
-              "key": "YOUR_CREDENTIAL_HERE",
+              "key": "divs",
               "cssSelector": "div.paper.paper--white.paper--box.mb-2.position-relative.border-bottom",
               "returnArray": true,
               "returnValue": "html"
@@ -147,8 +134,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "notes": "This html node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "9ad1fb30-c388-4ad9-a299-9fb508b01a57",
@@ -162,8 +148,7 @@
         "options": {},
         "fieldToSplitOut": "divs"
       },
-      "typeVersion": 3,
-      "notes": "This itemLists node performs automated tasks as part of the workflow."
+      "typeVersion": 3
     },
     {
       "id": "cb25b05d-2543-4d42-9c7e-2db5f534db2a",
@@ -180,28 +165,28 @@
         "extractionValues": {
           "values": [
             {
-              "key": "YOUR_CREDENTIAL_HERE",
+              "key": "date",
               "cssSelector": "div.d-f.mb-1"
             },
             {
-              "key": "YOUR_CREDENTIAL_HERE",
+              "key": "reviewHtml",
               "cssSelector": "div[itemprop=reviewBody]",
               "returnValue": "html"
             },
             {
-              "key": "YOUR_CREDENTIAL_HERE",
+              "key": "user_profile",
               "attribute": "href",
               "cssSelector": "a.td-n",
               "returnValue": "attribute"
             },
             {
-              "key": "YOUR_CREDENTIAL_HERE",
+              "key": "rating",
               "attribute": "content",
               "cssSelector": "meta[itemprop=ratingValue]",
               "returnValue": "attribute"
             },
             {
-              "key": "YOUR_CREDENTIAL_HERE",
+              "key": "reviewUrl",
               "attribute": "href",
               "cssSelector": "a.pjax",
               "returnValue": "attribute"
@@ -209,8 +194,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "notes": "This html node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "4b2d088c-afc8-4bd9-80e1-0ef78fe94597",
@@ -223,10 +207,9 @@
       "parameters": {
         "html": "={{ $json.reviewHtml }}",
         "options": {},
-        "destinationKey": "YOUR_CREDENTIAL_HERE"
+        "destinationKey": "review"
       },
-      "typeVersion": 1,
-      "notes": "This markdown node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "0c03c9a2-0ee8-4700-bf9d-f07b01fd9590",
@@ -242,17 +225,16 @@
           "__rl": true,
           "mode": "list",
           "value": "gid=0",
-          "cachedResultUrl": "{{ $env.WEBHOOK_URL }}",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Khbjjt_Dw0LdggwEE6sj300McXelmSR1ttoG8UNojyY/edit#gid=0",
           "cachedResultName": "Sheet1"
         },
         "documentId": {
           "__rl": true,
           "mode": "url",
-          "value": "{{ $env.WEBHOOK_URL }}"
+          "value": "https://docs.google.com/spreadsheets/d/1Khbjjt_Dw0LdggwEE6sj300McXelmSR1ttoG8UNojyY/edit#gid=0"
         }
       },
-      "typeVersion": 4,
-      "notes": "This googleSheets node performs automated tasks as part of the workflow."
+      "typeVersion": 4
     },
     {
       "id": "27d41c8f-694b-49bf-9ea7-24964e00b9b4",
@@ -276,8 +258,7 @@
         },
         "outputDataFrom": "input2"
       },
-      "typeVersion": 2.1,
-      "notes": "This merge node performs automated tasks as part of the workflow."
+      "typeVersion": 2.1
     },
     {
       "id": "f4574136-c4ab-44ce-bf06-17b3c487867c",
@@ -298,15 +279,14 @@
         "otherOptions": {
           "botProfile": {
             "imageValues": {
-              "icon_url": "{{ $env.WEBHOOK_URL }}",
+              "icon_url": "https://upload.wikimedia.org/wikipedia/en/thumb/3/38/G2_Crowd_logo.svg/640px-G2_Crowd_logo.svg.png",
               "profilePhotoType": "image"
             }
           },
           "includeLinkToWorkflow": false
         }
       },
-      "typeVersion": 2.1,
-      "notes": "This slack node performs automated tasks as part of the workflow."
+      "typeVersion": 2.1
     },
     {
       "id": "09076f69-32a4-4ddf-a662-10c0c0e35e7f",
@@ -322,7 +302,7 @@
             "date": "={{ $json.date }}",
             "rating": "={{ $json.rating }}",
             "review": "={{ $json.review }}",
-            "reviewUrl": "{{ $env.BASE_URL }}",
+            "reviewUrl": "={{ $json.reviewUrl }}",
             "user_profile": "={{ $json.user_profile }}"
           },
           "schema": [
@@ -386,142 +366,128 @@
           "__rl": true,
           "mode": "list",
           "value": "gid=0",
-          "cachedResultUrl": "{{ $env.WEBHOOK_URL }}",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Khbjjt_Dw0LdggwEE6sj300McXelmSR1ttoG8UNojyY/edit#gid=0",
           "cachedResultName": "Sheet1"
         },
         "documentId": {
           "__rl": true,
           "mode": "url",
-          "value": "{{ $env.WEBHOOK_URL }}"
+          "value": "https://docs.google.com/spreadsheets/d/1Khbjjt_Dw0LdggwEE6sj300McXelmSR1ttoG8UNojyY/edit#gid=0"
         }
       },
-      "typeVersion": 4,
-      "notes": "This googleSheets node performs automated tasks as part of the workflow."
+      "typeVersion": 4
     }
   ],
   "pinData": {},
   "connections": {
-    "2dc9997d-fd94-4beb-b5be-8ec16b70f060": {
+    "Iterate on reviews": {
       "main": [
         [
           {
-            "node": "error-handler-2dc9997d-fd94-4beb-b5be-8ec16b70f060",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-2dc9997d-fd94-4beb-b5be-8ec16b70f060-5a4cfde6",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-2dc9997d-fd94-4beb-b5be-8ec16b70f060-de7e54b2",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-2dc9997d-fd94-4beb-b5be-8ec16b70f060-628f73e7",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-2dc9997d-fd94-4beb-b5be-8ec16b70f060-29bc4aa8",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-2dc9997d-fd94-4beb-b5be-8ec16b70f060-9eaa02b7",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-2dc9997d-fd94-4beb-b5be-8ec16b70f060-93ed9b17",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-2dc9997d-fd94-4beb-b5be-8ec16b70f060-5a5aa2be",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "error-handler-2dc9997d-fd94-4beb-b5be-8ec16b70f060-0fd9f7ab",
+            "node": "Extract structured data",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "0c03c9a2-0ee8-4700-bf9d-f07b01fd9590": {
+    "Get all past reviews": {
       "main": [
         [
           {
-            "node": "error-handler-0c03c9a2-0ee8-4700-bf9d-f07b01fd9590-cd6f5c59",
+            "node": "Continue only if review is new",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "f4574136-c4ab-44ce-bf06-17b3c487867c": {
+    "Extract structured data": {
       "main": [
         [
           {
-            "node": "error-handler-f4574136-c4ab-44ce-bf06-17b3c487867c-3015d507",
+            "node": "Convert Review HTML to Markdown",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "09076f69-32a4-4ddf-a662-10c0c0e35e7f": {
+    "Get review section HTML": {
       "main": [
         [
           {
-            "node": "error-handler-09076f69-32a4-4ddf-a662-10c0c0e35e7f-5f26d364",
+            "node": "Iterate on reviews",
             "type": "main",
             "index": 0
+          }
+        ]
+      ]
+    },
+    "Add your competitors here": {
+      "main": [
+        [
+          {
+            "node": "Get G2 data with ScrapingBee",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute workflow every day": {
+      "main": [
+        [
+          {
+            "node": "Get all past reviews",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add your competitors here",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get G2 data with ScrapingBee": {
+      "main": [
+        [
+          {
+            "node": "Get review section HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue only if review is new": {
+      "main": [
+        [
+          {
+            "node": "Add new review to Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send new review to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Review HTML to Markdown": {
+      "main": [
+        [
+          {
+            "node": "Continue only if review is new",
+            "type": "main",
+            "index": 1
           }
         ]
       ]
     }
-  },
-  "name": "Code Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
-  },
-  "description": "Automated workflow: Code Workflow. This workflow integrates 11 different services: stickyNote, httpRequest, itemLists, markdown, code. It contains 18 nodes and follows best practices for error handling and security.",
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "notes": "Excellent quality workflow: Code Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  }
 }

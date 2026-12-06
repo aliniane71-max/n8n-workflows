@@ -16,8 +16,7 @@
       "credentials": {
         "typeformApi": ""
       },
-      "typeVersion": 1,
-      "id": "node-a4d4f599"
+      "typeVersion": 1
     },
     {
       "name": "Get Image",
@@ -27,12 +26,11 @@
         300
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"Get Receipt\"].json[\"Upload receipt\"]}}",
         "options": {},
         "responseFormat": "file"
       },
-      "typeVersion": 1,
-      "id": "node-4c59a47b"
+      "typeVersion": 1
     },
     {
       "name": "Extract Information",
@@ -45,8 +43,7 @@
       "credentials": {
         "mindeeReceiptApi": ""
       },
-      "typeVersion": 1,
-      "id": "node-2f016d62"
+      "typeVersion": 1
     },
     {
       "name": "Set Information",
@@ -89,8 +86,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "node-01711083"
+      "typeVersion": 1
     },
     {
       "name": "Store Information",
@@ -108,55 +104,55 @@
       "credentials": {
         "airtableApi": ""
       },
-      "typeVersion": 1,
-      "id": "node-9a350249"
-    },
-    {
-      "id": "error-8baef28e",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
   "active": false,
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "connections": {},
-  "meta": {
-    "instanceId": "workflow-291b3a8a",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:46.213741",
-    "updatedAt": "2025-09-29T07:07:46.213782",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Expense Tracker App. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "settings": {},
+  "connections": {
+    "Get Image": {
+      "main": [
+        [
+          {
+            "node": "Extract Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Receipt": {
+      "main": [
+        [
+          {
+            "node": "Get Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Information": {
+      "main": [
+        [
+          {
+            "node": "Store Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Information": {
+      "main": [
+        [
+          {
+            "node": "Set Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

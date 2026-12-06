@@ -1,4 +1,5 @@
 {
+  "name": "Typeformtrigger Workflow",
   "nodes": [
     {
       "name": "Typeform Trigger",
@@ -17,9 +18,7 @@
           "name": ""
         }
       },
-      "typeVersion": 1,
-      "id": "73899714-936e-4ba0-9cc3-b77e0120b3ec",
-      "notes": "This typeformTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "Slack1",
@@ -40,9 +39,7 @@
           "name": ""
         }
       },
-      "typeVersion": 1,
-      "id": "49111827-a9eb-4e16-8983-d77604d50235",
-      "notes": "This slack node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "Airtable - Contact List",
@@ -69,9 +66,7 @@
       },
       "executeOnce": false,
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "9da5beb7-2c6f-4ad9-b526-ddda95eaad4f",
-      "notes": "This airtable node performs automated tasks as part of the workflow."
+      "alwaysOutputData": true
     },
     {
       "name": "Airtable - Update Contacts1",
@@ -107,9 +102,7 @@
           "name": ""
         }
       },
-      "typeVersion": 1,
-      "id": "ade0a867-0687-4a05-9d63-eb92489eb09f",
-      "notes": "This airtable node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "Slack",
@@ -130,9 +123,7 @@
           "name": ""
         }
       },
-      "typeVersion": 1,
-      "id": "6e53b877-6bb3-483f-b93d-078ed10e8e11",
-      "notes": "This slack node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "Set - Contacts to update",
@@ -186,9 +177,7 @@
           "dotNotation": true
         }
       },
-      "typeVersion": 1,
-      "id": "3d3abcf3-5ff7-41db-afb0-297e2ab17725",
-      "notes": "This set node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "Dropcontact",
@@ -216,9 +205,7 @@
           "name": ""
         }
       },
-      "typeVersion": 1,
-      "id": "a817e0d3-7701-42c0-99c2-decad75dad1b",
-      "notes": "This dropcontact node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "Contact ID empty ?",
@@ -238,9 +225,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "911b8c2b-390a-4838-b87a-4173ede6790c",
-      "notes": "This if node performs automated tasks as part of the workflow."
+      "alwaysOutputData": true
     },
     {
       "name": "Airtable - Create Contacts",
@@ -263,9 +248,7 @@
           "name": ""
         }
       },
-      "typeVersion": 1,
-      "id": "3366af5a-8874-4f7e-ba14-d8f011d18949",
-      "notes": "This airtable node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "Set - Contacts to create",
@@ -319,58 +302,104 @@
           "dotNotation": true
         }
       },
-      "typeVersion": 1,
-      "id": "4fe74e05-6b73-4da3-b958-fc8fff86ea79",
-      "notes": "This set node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-0f5037f1",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Typeformtrigger Workflow",
-  "description": "Automated workflow: Typeformtrigger Workflow. This workflow processes data and performs automated tasks.",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
-  },
-  "meta": {
-    "instanceId": "workflow-7fdaa292",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:52.291302",
-    "updatedAt": "2025-09-29T07:07:52.291308",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "notes": "Excellent quality workflow: Typeformtrigger Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Dropcontact": {
+      "main": [
+        [
+          {
+            "node": "Airtable - Contact List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Typeform Trigger": {
+      "main": [
+        [
+          {
+            "node": "Dropcontact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact ID empty ?": {
+      "main": [
+        [
+          {
+            "node": "Set - Contacts to update",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set - Contacts to create",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable - Contact List": {
+      "main": [
+        [
+          {
+            "node": "Contact ID empty ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - Contacts to create": {
+      "main": [
+        [
+          {
+            "node": "Airtable - Update Contacts1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - Contacts to update": {
+      "main": [
+        [
+          {
+            "node": "Airtable - Create Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable - Create Contacts": {
+      "main": [
+        [
+          {
+            "node": "Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable - Update Contacts1": {
+      "main": [
+        [
+          {
+            "node": "Slack1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

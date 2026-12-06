@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "Medium",
@@ -16,8 +17,7 @@
       "credentials": {
         "mediumApi": "Medium Credentials"
       },
-      "typeVersion": 1,
-      "id": "node-bb478913"
+      "typeVersion": 1
     },
     {
       "name": "Webhook",
@@ -31,13 +31,12 @@
         "path": "",
         "options": {},
         "httpMethod": "POST",
-        "authentication": "{{ $credentials.headerAuth }}"
+        "authentication": "headerAuth"
       },
       "credentials": {
         "httpHeaderAuth": "Strapi Webhook Credentials"
       },
-      "typeVersion": 1,
-      "id": "node-0fae84be"
+      "typeVersion": 1
     },
     {
       "name": "HTTP Request",
@@ -47,10 +46,10 @@
         200
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "https://dev.to/api/articles",
         "options": {},
         "requestMethod": "POST",
-        "authentication": "{{ $credentials.headerAuth }}",
+        "authentication": "headerAuth",
         "jsonParameters": true,
         "bodyParametersJson": "={\n\t\"article\": {\n\t\t\"title\": \"{{$json[\"body\"][\"entry\"][\"Title\"]}}\",\n\t\t\"published\": true,\n\t\t\"body_markdown\": \"{{$json[\"body\"][\"entry\"][\"PostContent\"]}}\",\n\t\t\"tags\":[\"{{$json[\"body\"][\"entry\"][\"Tag\"]}}\"]\n\t}\n}",
         "headerParametersJson": "{\"Content-Type\": \"application/json\"}"
@@ -58,55 +57,25 @@
       "credentials": {
         "httpHeaderAuth": "Dev.to Credentials"
       },
-      "typeVersion": 1,
-      "id": "node-b6595a2d"
-    },
-    {
-      "id": "error-c816a5ed",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-17a3add5",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:46.209634",
-    "updatedAt": "2025-09-29T07:07:46.209645",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Medium",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

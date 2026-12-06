@@ -187,6 +187,12 @@ DIRECTORIES=(
     "shared/workflows"
 )
 
+# Local .env from the committed template (never commit .env itself)
+if [ ! -f .env ] && [ -f .env.example ]; then
+    cp .env.example .env
+    print_success "Created: .env (from .env.example)"
+fi
+
 for dir in "${DIRECTORIES[@]}"; do
     if [ ! -d "$dir" ]; then
         mkdir -p "$dir"

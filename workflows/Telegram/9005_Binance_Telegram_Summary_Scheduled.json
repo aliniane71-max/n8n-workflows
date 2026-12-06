@@ -1,0 +1,273 @@
+{
+  "name": "Résumé BTC/USDT Binance — Telegram matin et soir",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Résumé BTC/USDT — matin et soir sur Telegram\n\n**À faire une seule fois :**\n1. Sur Telegram, écris à **@BotFather** → `/newbot` → copie le jeton.\n2. Écris « bonjour » à ton bot, puis écris à **@userinfobot** : il te donne ton numéro (chat_id).\n3. Ouvre le nœud **Envoyer sur Telegram** → Credential → *Create new* → colle le jeton.\n4. Ouvre **Réglages** → remplace `METS_TON_CHAT_ID_ICI` par ton numéro.\n5. Clique **Execute workflow** (ou *Test workflow*) : tu dois recevoir un message.\n6. Active le workflow (interrupteur *Active* en haut à droite).\n\n**Horaires :** 8 h et 20 h (nœud *Tous les jours 8 h et 20 h*, fuseau Europe/Paris).\n**Gratuit :** pas d'IA, pas de clé API. Prix : Binance. Actu : Cointelegraph, CoinDesk.\n⚠️ Si n8n tourne sur ton PC, il doit être allumé à ces heures.",
+        "height": 460,
+        "width": 420,
+        "color": 4
+      },
+      "name": "Mode d'emploi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -200
+      ],
+      "id": "220bcf28-af06-5d40-b8d9-c59189ac4fb2"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8,20 * * *"
+            }
+          ]
+        }
+      },
+      "name": "Tous les jours 8 h et 20 h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "63f9f280-9337-57cc-a2a9-d432bd16989f"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "60d458d4-21d7-5b17-be46-9aa459147f0b",
+              "name": "chat_id",
+              "value": "METS_TON_CHAT_ID_ICI",
+              "type": "string"
+            },
+            {
+              "id": "5e12732a-e124-5fb0-b369-38e3057099fa",
+              "name": "symbole",
+              "value": "BTCUSDT",
+              "type": "string"
+            },
+            {
+              "id": "68632db9-2a19-5efe-815e-8f90a6a33c0c",
+              "name": "fenetre_actu_heures",
+              "value": 12,
+              "type": "number"
+            },
+            {
+              "id": "cb436947-9251-5a18-a437-3cb9d42d1701",
+              "name": "fuseau_horaire",
+              "value": "Europe/Paris",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Réglages",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "4ad707db-31be-5dd7-be68-0c1adb268b16"
+    },
+    {
+      "parameters": {
+        "url": "=https://data-api.binance.vision/api/v3/ticker/24hr?symbol={{ $('Réglages').first().json.symbole }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "name": "Binance 24 h",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "id": "ed4b07a1-e08c-5788-b7c0-988dcb99e3f9"
+    },
+    {
+      "parameters": {
+        "url": "=https://data-api.binance.vision/api/v3/ticker?symbol={{ $('Réglages').first().json.symbole }}&windowSize=12h",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "name": "Binance 12 h",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "executeOnce": true,
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "id": "e298c5ab-17a1-5c28-b6c2-861b1634d8d2"
+    },
+    {
+      "parameters": {
+        "url": "https://cointelegraph.com/rss/tag/bitcoin",
+        "options": {}
+      },
+      "name": "Actu Cointelegraph",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "executeOnce": true,
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "id": "580e275a-dca7-5e96-a149-eb4c9ed92e9d"
+    },
+    {
+      "parameters": {
+        "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+        "options": {}
+      },
+      "name": "Actu CoinDesk",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "executeOnce": true,
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "id": "0db8017f-07a6-5d31-8e0e-c8d184c3d7e9"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Fabrique le message Telegram à partir des prix Binance et des flux d'actualité.\n// Aucune IA : tout est calculé ici. Si une source ne répond pas, le message part quand même.\n\nconst reglages = $('Réglages').first().json;\nconst symbole = String(reglages.symbole || 'BTCUSDT').toUpperCase();\nconst fuseau = reglages.fuseau_horaire || 'Europe/Paris';\nconst heuresActu = Number(reglages.fenetre_actu_heures) || 12;\nconst maxArticles = 5;\n\n// Lit la sortie d'un nœud sans planter s'il n'a rien produit.\nfunction lire(nomDuNoeud) {\n  try {\n    return $(nomDuNoeud).all().map((item) => item.json || {});\n  } catch (erreur) {\n    return [];\n  }\n}\n\n// Telegram (mode HTML) : il faut échapper ces caractères dans le texte.\nconst echapper = (texte) => String(texte ?? '')\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;')\n  .replace(/\"/g, '&quot;');\n\nconst nombre = (valeur, decimales = 0) => Number(valeur).toLocaleString('fr-FR', {\n  minimumFractionDigits: decimales,\n  maximumFractionDigits: decimales,\n});\n\nfunction variation(pourcentage) {\n  const p = Number(pourcentage);\n  if (pourcentage === undefined || pourcentage === null || !Number.isFinite(p)) return 'indisponible';\n  const pastille = p > 0 ? '🟢' : p < 0 ? '🔴' : '⚪';\n  const signe = p > 0 ? '+' : p < 0 ? '−' : '';\n  return `${pastille} ${signe}${nombre(Math.abs(p), 2)} %`;\n}\n\nfunction volume(usdt) {\n  const v = Number(usdt);\n  if (!Number.isFinite(v) || v <= 0) return 'indisponible';\n  if (v >= 1e9) return `${nombre(v / 1e9, 2)} Md $`;\n  return `${nombre(v / 1e6, 0)} M $`;\n}\n\nfunction ilYa(date) {\n  const minutes = Math.max(0, Math.round((Date.now() - date.getTime()) / 60000));\n  if (minutes < 60) return `il y a ${minutes} min`;\n  const heures = Math.round(minutes / 60);\n  if (heures < 48) return `il y a ${heures} h`;\n  return `il y a ${Math.round(heures / 24)} j`;\n}\n\n// --- Titre : matin ou soir, selon l'heure du fuseau choisi\nconst maintenant = new Date();\nconst partie = (options) => new Intl.DateTimeFormat('fr-FR', { timeZone: fuseau, ...options }).formatToParts(maintenant);\nconst heureLocale = Number(partie({ hour: '2-digit', hourCycle: 'h23' }).find((p) => p.type === 'hour').value);\nconst dateLisible = new Intl.DateTimeFormat('fr-FR', {\n  timeZone: fuseau, weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit',\n}).format(maintenant);\nconst titre = heureLocale < 14 ? '☀️ <b>Résumé du matin</b>' : '🌙 <b>Résumé du soir</b>';\nconst paire = symbole.endsWith('USDT') ? `${symbole.slice(0, -4)}/USDT` : symbole;\n\n// --- Marché (Binance)\nconst jour = lire('Binance 24 h')[0] || {};\nconst demiJournee = lire('Binance 12 h')[0] || {};\nconst prixConnu = Number.isFinite(Number(jour.lastPrice)) && jour.lastPrice !== undefined;\n\nconst lignes = [\n  titre,\n  `<i>${echapper(dateLisible)}</i>`,\n  '',\n  `💰 <b>${echapper(paire)}</b> : ${prixConnu ? `${nombre(jour.lastPrice, 0)} $` : 'prix indisponible (Binance ne répond pas)'}`,\n  `📈 12 h : ${variation(demiJournee.priceChangePercent)}`,\n  `📊 24 h : ${variation(jour.priceChangePercent)}`,\n];\nif (prixConnu) {\n  lignes.push(`↕️ Haut / bas 24 h : ${nombre(jour.highPrice, 0)} $ / ${nombre(jour.lowPrice, 0)} $`);\n  lignes.push(`💧 Volume 24 h : ${volume(jour.quoteVolume)}`);\n}\n\n// --- Actualité (flux RSS)\nconst sources = [\n  { noeud: 'Actu Cointelegraph', nom: 'Cointelegraph', filtrer: false }, // flux déjà centré sur le bitcoin\n  { noeud: 'Actu CoinDesk', nom: 'CoinDesk', filtrer: true },            // flux général : on garde le bitcoin\n];\nconst motsCles = /\\b(bitcoin|btc)\\b/i;\nconst texteCategorie = (c) => (typeof c === 'string' ? c : (c && (c._ || c.name)) || '');\n\nlet articles = [];\nlet sourcesEnPanne = 0;\nfor (const source of sources) {\n  const elements = lire(source.noeud);\n  if (!elements.some((a) => a.title)) sourcesEnPanne += 1;\n  for (const a of elements) {\n    if (!a.title || !a.link || !/^https?:\\/\\//i.test(a.link)) continue;\n    const contenu = `${a.title} ${a.contentSnippet || ''} ${(a.categories || []).map(texteCategorie).join(' ')}`;\n    if (source.filtrer && !motsCles.test(contenu)) continue;\n    const date = new Date(a.isoDate || a.pubDate);\n    if (Number.isNaN(date.getTime())) continue;\n    articles.push({ titre: String(a.title).trim(), lien: a.link, source: source.nom, date });\n  }\n}\n\nconst dejaVus = new Set();\narticles = articles\n  .filter((a) => {\n    const cle = a.titre.toLowerCase();\n    if (dejaVus.has(cle)) return false;\n    dejaVus.add(cle);\n    return true;\n  })\n  .sort((a, b) => b.date - a.date);\n\nconst limite = Date.now() - heuresActu * 3600 * 1000;\nlet choisis = articles.filter((a) => a.date.getTime() >= limite).slice(0, maxArticles);\nlignes.push('');\nif (choisis.length) {\n  lignes.push(`📰 <b>Actu Bitcoin (${heuresActu} dernières heures)</b>`);\n} else if (articles.length) {\n  choisis = articles.slice(0, 3);\n  lignes.push(`📰 <b>Pas d'actu Bitcoin depuis ${heuresActu} h.</b> Les plus récentes :`);\n} else {\n  lignes.push(\"📰 Actualité indisponible (les sources n'ont pas répondu).\");\n}\nchoisis.forEach((a, i) => {\n  lignes.push(`${i + 1}. <a href=\"${echapper(a.lien)}\">${echapper(a.titre)}</a> — ${a.source}, ${ilYa(a.date)}`);\n});\nif (sourcesEnPanne && articles.length) lignes.push(`<i>(${sourcesEnPanne} source d'actu n'a pas répondu)</i>`);\n\nlignes.push('', '<i>Données : Binance. Ceci n\\'est pas un conseil d\\'investissement.</i>');\n\n// Telegram refuse les messages de plus de 4096 caractères : on retire des titres si besoin.\nlet message = lignes.join('\\n');\nwhile (message.length > 4000 && lignes.length > 8) {\n  lignes.splice(lignes.length - 3, 1);\n  message = lignes.join('\\n');\n}\n\nreturn [{ json: { message, prix: prixConnu ? Number(jour.lastPrice) : null, articles: choisis.length } }];\n"
+      },
+      "name": "Construire le résumé",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "id": "98d349a5-2127-573e-a817-1bc8395c0028"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Réglages').first().json.chat_id }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "name": "Envoyer sur Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1540,
+        0
+      ],
+      "id": "26c2f598-e8e6-554f-9fe7-bd5085671241"
+    }
+  ],
+  "connections": {
+    "Tous les jours 8 h et 20 h": {
+      "main": [
+        [
+          {
+            "node": "Réglages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Réglages": {
+      "main": [
+        [
+          {
+            "node": "Binance 24 h",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Binance 24 h": {
+      "main": [
+        [
+          {
+            "node": "Binance 12 h",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Binance 12 h": {
+      "main": [
+        [
+          {
+            "node": "Actu Cointelegraph",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actu Cointelegraph": {
+      "main": [
+        [
+          {
+            "node": "Actu CoinDesk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actu CoinDesk": {
+      "main": [
+        [
+          {
+            "node": "Construire le résumé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Construire le résumé": {
+      "main": [
+        [
+          {
+            "node": "Envoyer sur Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

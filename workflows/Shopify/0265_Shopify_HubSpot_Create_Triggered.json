@@ -1,15 +1,7 @@
 {
+  "name": "Shopifytrigger Workflow",
   "meta": {
-    "instanceId": "workflow-2e2d6ca2",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:52.259008",
-    "updatedAt": "2025-09-29T07:07:52.259019",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "237600ca44303ce91fa31ee72babcdc8493f55ee2c0e8aa2b78b3b4ce6f70bd9"
   },
   "nodes": [
     {
@@ -26,12 +18,11 @@
       },
       "credentials": {
         "shopifyApi": {
-          "id": "{{ $credentials.shopifyApi.id }}",
+          "id": "10",
           "name": "Shopify account"
         }
       },
-      "typeVersion": 1,
-      "notes": "This shopifyTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "720e35c7-387e-428a-8930-0dfb67536382",
@@ -53,8 +44,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "notes": "This set node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "3bb1f676-6733-4c1f-b3d0-4604f8baa0c8",
@@ -74,8 +64,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "notes": "This if node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "7f4b86a1-9ea7-4c5d-a336-eea2ec6dc341",
@@ -86,8 +75,7 @@
         320
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "notes": "This noOp node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "f60c88f1-8dab-498e-9f18-d7842dfa60c6",
@@ -99,7 +87,7 @@
       ],
       "parameters": {
         "stage": "closedwon",
-        "authentication": "{{ $credentials.oAuth2 }}",
+        "authentication": "oAuth2",
         "additionalFields": {
           "amount": "={{ $node[\"Add Hubspot userId to data\"].json[\"current_total_price\"] }}",
           "dealName": "={{ $node[\"Add Hubspot userId to data\"].json[\"name\"] }}",
@@ -109,12 +97,11 @@
       },
       "credentials": {
         "hubspotOAuth2Api": {
-          "id": "{{ $credentials.hubspotOAuth2Api.id }}",
+          "id": "21",
           "name": "HubSpot account"
         }
       },
-      "typeVersion": 1,
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "3d9de7e0-8cd4-4cea-a78c-8a862c32edeb",
@@ -126,20 +113,19 @@
       ],
       "parameters": {
         "operation": "search",
-        "authentication": "{{ $credentials.oAuth2 }}",
+        "authentication": "oAuth2",
         "additionalFields": {
           "query": "={{ $json[\"name\"] }}"
         }
       },
       "credentials": {
         "hubspotOAuth2Api": {
-          "id": "{{ $credentials.hubspotOAuth2Api.id }}",
+          "id": "21",
           "name": "HubSpot account"
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
+      "alwaysOutputData": true
     },
     {
       "id": "f85b698a-872a-477b-9466-e35622b381a2",
@@ -152,8 +138,7 @@
       "parameters": {
         "mode": "mergeByIndex"
       },
-      "typeVersion": 1,
-      "notes": "This merge node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "11502ac7-1e57-4614-9dd5-31f5fc62c91c",
@@ -166,7 +151,7 @@
       "parameters": {
         "email": "={{ $json[\"contact_email\"] }}",
         "resource": "contact",
-        "authentication": "{{ $credentials.oAuth2 }}",
+        "authentication": "oAuth2",
         "additionalFields": {
           "city": "={{ $json[\"customer\"][\"default_address\"][\"city\"] }}",
           "country": "={{ $json[\"customer\"][\"default_address\"][\"country\"] }}",
@@ -176,49 +161,91 @@
       },
       "credentials": {
         "hubspotOAuth2Api": {
-          "id": "{{ $credentials.hubspotOAuth2Api.id }}",
+          "id": "21",
           "name": "HubSpot account"
         }
       },
-      "typeVersion": 1,
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-c41fbad1",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Shopifytrigger Workflow",
-  "description": "Automated workflow: Shopifytrigger Workflow. This workflow processes data and performs automated tasks.",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "notes": "Excellent quality workflow: Shopifytrigger Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Keep only userId": {
+      "main": [
+        [
+          {
+            "node": "Add Hubspot userId to data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "On order updated": {
+      "main": [
+        [
+          {
+            "node": "Add Hubspot userId to data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create or update contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update contact": {
+      "main": [
+        [
+          {
+            "node": "Keep only userId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Order, deal not found": {
+      "main": [
+        [
+          {
+            "node": "Create new deal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Do Nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Hubspot userId to data": {
+      "main": [
+        [
+          {
+            "node": "Find if order already exists as deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find if order already exists as deal": {
+      "main": [
+        [
+          {
+            "node": "New Order, deal not found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

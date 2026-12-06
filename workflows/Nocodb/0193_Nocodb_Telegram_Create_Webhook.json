@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "chatID",
@@ -12,8 +13,7 @@
         "functionCode": "// Telegram uses the following language codes: https://en.wikipedia.org/wiki/IETF_language_tag\r\n\r\nvar data = $node[\"Telegram Trigger\"].json;\r\nconst botlang = [\"ru\", \"en\"]; // Update this after adding new language in the dictionary\r\n\r\n// Assign the default language if the translation is not yet ready\r\nvar curlang = botlang.includes(data.message.from.language_code) ? data.message.from.language_code : \"en\";\r\n\r\nreturn [{json: {chatID  : data.message.chat.id,\r\n                lang    : curlang\r\n}}];"
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-26ded2bb"
+      "typeVersion": 1
     },
     {
       "name": "Merge",
@@ -27,8 +27,7 @@
         "mode": "passThrough"
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-6bb0ce9d"
+      "typeVersion": 1
     },
     {
       "name": "Switch",
@@ -55,8 +54,7 @@
         "fallbackOutput": 3
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-5a88ea77"
+      "typeVersion": 1
     },
     {
       "name": "IF",
@@ -76,8 +74,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": false,
-      "id": "node-9b124939"
+      "alwaysOutputData": false
     },
     {
       "name": "msg_greet",
@@ -93,13 +90,12 @@
       },
       "credentials": {
         "telegramApi": {
-          "id": "{{ $credentials.telegramApi.id }}",
+          "id": "12",
           "name": "n8n multilang bot"
         }
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-61fbad3f"
+      "typeVersion": 1
     },
     {
       "name": "msg_welcomeback",
@@ -115,13 +111,12 @@
       },
       "credentials": {
         "telegramApi": {
-          "id": "{{ $credentials.telegramApi.id }}",
+          "id": "12",
           "name": "n8n multilang bot"
         }
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-f28a9967"
+      "typeVersion": 1
     },
     {
       "name": "msg_help",
@@ -139,13 +134,12 @@
       },
       "credentials": {
         "telegramApi": {
-          "id": "{{ $credentials.telegramApi.id }}",
+          "id": "12",
           "name": "n8n multilang bot"
         }
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-60eef08b"
+      "typeVersion": 1
     },
     {
       "name": "msg_wrongcommand",
@@ -161,13 +155,12 @@
       },
       "credentials": {
         "telegramApi": {
-          "id": "{{ $credentials.telegramApi.id }}",
+          "id": "12",
           "name": "n8n multilang bot"
         }
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-448e8b0e"
+      "typeVersion": 1
     },
     {
       "name": "New user?",
@@ -179,8 +172,7 @@
       "parameters": {
         "functionCode": "return [{json: {empty: Object.keys($node[\"CheckUser\"].json).length == 0}}];"
       },
-      "typeVersion": 1,
-      "id": "node-db0c7cef"
+      "typeVersion": 1
     },
     {
       "name": "CheckUser",
@@ -199,14 +191,13 @@
       },
       "credentials": {
         "nocoDb": {
-          "id": "{{ $credentials.nocoDb.id }}",
+          "id": "13",
           "name": "NocoDB n8n multilang bot"
         }
       },
       "notesInFlow": true,
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-a526a737"
+      "alwaysOutputData": true
     },
     {
       "name": "LoadDictionary",
@@ -224,14 +215,13 @@
       },
       "credentials": {
         "nocoDb": {
-          "id": "{{ $credentials.nocoDb.id }}",
+          "id": "13",
           "name": "NocoDB n8n multilang bot"
         }
       },
       "notesInFlow": true,
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-63672991"
+      "alwaysOutputData": true
     },
     {
       "name": "botmessages",
@@ -243,8 +233,7 @@
       "parameters": {
         "functionCode": "\nlet data = {};\n\nfor (item of items) {\n  data[item.json.botmessage]=item.json;\n}\n\nreturn data;"
       },
-      "typeVersion": 1,
-      "id": "node-fc183e4f"
+      "typeVersion": 1
     },
     {
       "name": "Telegram Trigger",
@@ -262,12 +251,11 @@
       },
       "credentials": {
         "telegramApi": {
-          "id": "{{ $credentials.telegramApi.id }}",
+          "id": "12",
           "name": "n8n multilang bot"
         }
       },
-      "typeVersion": 1,
-      "id": "node-5ae9a888"
+      "typeVersion": 1
     },
     {
       "name": "HTTP AddUser",
@@ -277,12 +265,12 @@
         220
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "https://database.digigin.eu/api/v1/db/data/noco/n8n_multilang_bot_wzhb/TG_users",
         "options": {
           "bodyContentType": "json"
         },
         "requestMethod": "POST",
-        "authentication": "{{ $credentials.headerAuth }}",
+        "authentication": "headerAuth",
         "bodyParametersUi": {
           "parameter": [
             {
@@ -298,12 +286,11 @@
       },
       "credentials": {
         "httpHeaderAuth": {
-          "id": "{{ $credentials.httpHeaderAuth.id }}",
+          "id": "21",
           "name": "Header Auth NocoDB"
         }
       },
-      "typeVersion": 1,
-      "id": "node-8c6ab98b"
+      "typeVersion": 1
     },
     {
       "name": "HTTP UpdateUser",
@@ -313,12 +300,12 @@
         380
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "=https://database.digigin.eu/api/v1/db/data/noco/n8n_multilang_bot_wzhb/TG_users/{{$node[\"CheckUser\"].json[\"id\"]}}",
         "options": {
           "bodyContentType": "json"
         },
         "requestMethod": "PATCH",
-        "authentication": "{{ $credentials.headerAuth }}",
+        "authentication": "headerAuth",
         "bodyParametersUi": {
           "parameter": [
             {
@@ -334,12 +321,11 @@
       },
       "credentials": {
         "httpHeaderAuth": {
-          "id": "{{ $credentials.httpHeaderAuth.id }}",
+          "id": "21",
           "name": "Header Auth NocoDB"
         }
       },
-      "typeVersion": 1,
-      "id": "node-c36fd717"
+      "typeVersion": 1
     },
     {
       "name": "AddUser",
@@ -368,13 +354,12 @@
       },
       "credentials": {
         "nocoDb": {
-          "id": "{{ $credentials.nocoDb.id }}",
+          "id": "13",
           "name": "NocoDB n8n multilang bot"
         }
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-3e0c90ee"
+      "typeVersion": 1
     },
     {
       "name": "UpdateUser",
@@ -404,13 +389,12 @@
       },
       "credentials": {
         "nocoDb": {
-          "id": "{{ $credentials.nocoDb.id }}",
+          "id": "13",
           "name": "NocoDB n8n multilang bot"
         }
       },
       "notesInFlow": true,
-      "typeVersion": 1,
-      "id": "node-48582685"
+      "typeVersion": 1
     },
     {
       "name": "Note",
@@ -424,55 +408,157 @@
         "height": 460,
         "content": "## What's this?\nDue to some breaking API changes in NocoDB some of its node options are not working at the moment (MAY 2022). These two nodes were replaced by HTTP request nodes. Functionality is still the same."
       },
-      "typeVersion": 1,
-      "id": "node-e95618b3"
-    },
-    {
-      "id": "error-6048ad5c",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-19535e01",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:51.057602",
-    "updatedAt": "2025-09-29T07:07:51.057621",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "HTTP AddUser",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP UpdateUser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "New user?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "msg_help",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        null,
+        [
+          {
+            "node": "msg_wrongcommand",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "chatID": {
+      "main": [
+        [
+          {
+            "node": "LoadDictionary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CheckUser": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "New user?": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "botmessages": {
+      "main": [
+        [
+          {
+            "node": "CheckUser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP AddUser": {
+      "main": [
+        [
+          {
+            "node": "msg_greet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LoadDictionary": {
+      "main": [
+        [
+          {
+            "node": "botmessages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP UpdateUser": {
+      "main": [
+        [
+          {
+            "node": "msg_welcomeback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "chatID",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

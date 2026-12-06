@@ -17,8 +17,7 @@
         "responseData": "allEntries",
         "responseMode": "lastNode"
       },
-      "typeVersion": 1,
-      "id": "node-30370070"
+      "typeVersion": 1
     },
     {
       "name": "Google Sheets",
@@ -38,8 +37,7 @@
       "credentials": {
         "googleApi": "Google"
       },
-      "typeVersion": 1,
-      "id": "node-e871bc41"
+      "typeVersion": 1
     },
     {
       "name": "ForGoogle",
@@ -64,8 +62,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "node-06babf7d"
+      "typeVersion": 1
     },
     {
       "name": "ForSyncro",
@@ -86,8 +83,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "node-9ab0e287"
+      "typeVersion": 1
     },
     {
       "name": "FindMatch",
@@ -111,8 +107,7 @@
         "googleApi": "Google"
       },
       "typeVersion": 1,
-      "alwaysOutputData": true,
-      "id": "node-29569fe6"
+      "alwaysOutputData": true
     },
     {
       "name": "IF",
@@ -133,8 +128,7 @@
         }
       },
       "typeVersion": 1,
-      "alwaysOutputData": false,
-      "id": "node-6891ae26"
+      "alwaysOutputData": false
     },
     {
       "name": "NewSyncroTimer",
@@ -144,10 +138,10 @@
         350
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"EnvVariables\"].json[\"syncro_baseurl\"]}}/api/v1/tickets/{{$node[\"ForSyncro\"].json[\"id\"]}}/timer_entry",
         "options": {},
         "requestMethod": "POST",
-        "authentication": "{{ $credentials.headerAuth }}",
+        "authentication": "headerAuth",
         "bodyParametersUi": {
           "parameter": [
             {
@@ -172,8 +166,7 @@
       "credentials": {
         "httpHeaderAuth": "Syncro"
       },
-      "typeVersion": 1,
-      "id": "node-7ab8e15b"
+      "typeVersion": 1
     },
     {
       "name": "UpdateSyncroTimer",
@@ -183,12 +176,12 @@
         580
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$node[\"EnvVariables\"].json[\"syncro_baseurl\"]}}/api/v1/tickets/{{$node[\"ForSyncro\"].json[\"id\"]}}/update_timer_entry",
         "options": {
           "followRedirect": true
         },
         "requestMethod": "PUT",
-        "authentication": "{{ $credentials.headerAuth }}",
+        "authentication": "headerAuth",
         "bodyParametersUi": {
           "parameter": [
             {
@@ -217,8 +210,7 @@
       "credentials": {
         "httpHeaderAuth": "Syncro"
       },
-      "typeVersion": 1,
-      "id": "node-3c5bad05"
+      "typeVersion": 1
     },
     {
       "name": "EnvVariables",
@@ -238,8 +230,7 @@
         },
         "options": {}
       },
-      "typeVersion": 1,
-      "id": "node-086894df"
+      "typeVersion": 1
     },
     {
       "name": "SetTechnicians",
@@ -264,8 +255,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "node-b4706ad8"
+      "typeVersion": 1
     },
     {
       "name": "MatchTechnician",
@@ -277,8 +267,7 @@
       "parameters": {
         "functionCode": "\nconst results = [];\n\nconst user = $node[\"Webhook\"].json[\"body\"][\"user\"];\n\nconst persons = items[0].json\n\nfor (key of Object.keys(persons)) {\n  if (key === user.name) {\n    results.push({ json: { id: persons[key], name: key } })\n  }\n}\n\nreturn results;"
       },
-      "typeVersion": 1,
-      "id": "node-8f4ab1d1"
+      "typeVersion": 1
     },
     {
       "name": "IF1",
@@ -298,8 +287,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-a0e68cce"
+      "typeVersion": 1
     },
     {
       "name": "NoOp",
@@ -309,55 +297,135 @@
         520
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-d3487938"
-    },
-    {
-      "id": "error-dc46e22b",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
   "active": true,
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "connections": {},
-  "meta": {
-    "instanceId": "workflow-be11f01c",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:46.188198",
-    "updatedAt": "2025-09-29T07:07:46.188209",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Clockify to Syncro. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "settings": {},
+  "connections": {
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "UpdateSyncroTimer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NewSyncroTimer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF1": {
+      "main": [
+        [
+          {
+            "node": "EnvVariables",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NoOp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "IF1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FindMatch": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ForGoogle": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ForSyncro": {
+      "main": [
+        [
+          {
+            "node": "SetTechnicians",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "EnvVariables": {
+      "main": [
+        [
+          {
+            "node": "ForSyncro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NewSyncroTimer": {
+      "main": [
+        [
+          {
+            "node": "ForGoogle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SetTechnicians": {
+      "main": [
+        [
+          {
+            "node": "MatchTechnician",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MatchTechnician": {
+      "main": [
+        [
+          {
+            "node": "FindMatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

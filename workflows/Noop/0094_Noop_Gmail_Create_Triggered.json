@@ -1,4 +1,5 @@
 {
+  "name": "Hubspot Workflow",
   "nodes": [
     {
       "name": "create new contact",
@@ -20,9 +21,7 @@
       "credentials": {
         "hubspotApi": "hubspot_nodeqa"
       },
-      "typeVersion": 1,
-      "id": "21797069-e7c6-426d-83b1-881997064dd6",
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "update lead stage",
@@ -41,9 +40,7 @@
       "credentials": {
         "hubspotApi": "hubspot_nodeqa"
       },
-      "typeVersion": 1,
-      "id": "4985b0bc-555e-4a51-8c15-24d6cb677e5e",
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "NoOp",
@@ -53,9 +50,7 @@
         1300
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "c997b91d-a02a-466a-9185-297b39615588",
-      "notes": "This noOp node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "Set values",
@@ -98,9 +93,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "f9ac28df-4888-4ccd-aac7-70d2511fe122",
-      "notes": "This set node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "Typeform Trigger",
@@ -116,9 +109,7 @@
       "credentials": {
         "typeformApi": "typeform"
       },
-      "typeVersion": 1,
-      "id": "f2fa338d-6ac4-4baa-ae2a-8ef6ed5748b2",
-      "notes": "This typeformTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "lead interested",
@@ -137,9 +128,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "725c02a0-bdd2-429c-8374-a918af724a5c",
-      "notes": "This if node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "send information",
@@ -160,58 +149,71 @@
       "credentials": {
         "gmailOAuth2": "gmail"
       },
-      "typeVersion": 1,
-      "id": "53c33c84-f2b6-41df-90fa-cdd605b979d6",
-      "notes": "This gmail node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-138c7e38",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Hubspot Workflow",
-  "description": "Automated workflow: Hubspot Workflow. This workflow processes data and performs automated tasks.",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
-  },
-  "meta": {
-    "instanceId": "workflow-e1e746cf",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:51.076100",
-    "updatedAt": "2025-09-29T07:07:51.076116",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "notes": "Excellent quality workflow: Hubspot Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Set values": {
+      "main": [
+        [
+          {
+            "node": "create new contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lead interested": {
+      "main": [
+        [
+          {
+            "node": "update lead stage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NoOp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Typeform Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set values",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update lead stage": {
+      "main": [
+        [
+          {
+            "node": "send information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create new contact": {
+      "main": [
+        [
+          {
+            "node": "lead interested",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

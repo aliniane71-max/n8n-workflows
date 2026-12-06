@@ -1,16 +1,6 @@
 {
+  "name": "Gotowebinar Workflow",
   "nodes": [
-    {
-      "id": "trigger-18850c26",
-      "name": "Manual Trigger",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        100,
-        100
-      ],
-      "parameters": {}
-    },
     {
       "name": "GoToWebinar2",
       "type": "n8n-nodes-base.goToWebinar",
@@ -20,14 +10,12 @@
       ],
       "parameters": {
         "resource": "webinar",
-        "webinarKey": "YOUR_CREDENTIAL_HERE"
+        "webinarKey": "={{$node[\"GoToWebinar\"].json[\"webinarKey\"]}}"
       },
       "credentials": {
         "goToWebinarOAuth2Api": "GoToWebinar OAuth Credentials"
       },
-      "typeVersion": 1,
-      "id": "9f360a81-59b7-4ff2-90cf-b509d4bda50f",
-      "notes": "This goToWebinar node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "GoToWebinar1",
@@ -39,7 +27,7 @@
       "parameters": {
         "resource": "webinar",
         "operation": "update",
-        "webinarKey": "YOUR_CREDENTIAL_HERE",
+        "webinarKey": "={{$json[\"webinarKey\"]}}",
         "updateFields": {
           "description": "Get started with n8n and create your first automation workflow"
         }
@@ -47,9 +35,7 @@
       "credentials": {
         "goToWebinarOAuth2Api": "GoToWebinar OAuth Credentials"
       },
-      "typeVersion": 1,
-      "id": "5596853b-bb6e-4889-9158-ccf80c774d17",
-      "notes": "This goToWebinar node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "name": "GoToWebinar",
@@ -75,58 +61,31 @@
       "credentials": {
         "goToWebinarOAuth2Api": "GoToWebinar OAuth Credentials"
       },
-      "typeVersion": 1,
-      "id": "b3d3db69-1b4e-4817-95fc-2055a9128eab",
-      "notes": "This goToWebinar node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-1663b613",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Gotowebinar Workflow",
-  "description": "Automated workflow: Gotowebinar Workflow. This workflow processes data and performs automated tasks.",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
-  },
-  "meta": {
-    "instanceId": "workflow-0b8b7be6",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:45.578133",
-    "updatedAt": "2025-09-29T07:07:45.578144",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "notes": "Excellent quality workflow: Gotowebinar Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "GoToWebinar": {
+      "main": [
+        [
+          {
+            "node": "GoToWebinar1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoToWebinar1": {
+      "main": [
+        [
+          {
+            "node": "GoToWebinar2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

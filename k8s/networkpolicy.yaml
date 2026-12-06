@@ -1,0 +1,30 @@
+# Pods accept traffic only from the ingress controller, and open no outbound
+# connections except DNS (the service needs no external access).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: workflows-docs
+  namespace: n8n-workflows
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: n8n-workflows-docs
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ingress-nginx
+    ports:
+    - port: 8000
+      protocol: TCP
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP

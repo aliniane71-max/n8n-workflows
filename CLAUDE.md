@@ -1,231 +1,78 @@
-
-
-# n8n-workflows Repository
-
-#
-
-# Overview
-This repository contains a collection of n8n workflow automation files. n8n is a workflow automation tool that allows creating complex automations through a visual node-based interface. Each workflow is stored as a JSON file containing node definitions, connections, and configurations.
-
-#
-
-# Repository Structure
-```text
-
-text
-
-text
-n8n-workflows/
-├── workflows/           
-
-# Main directory containing all n8n workflow JSON files
-│   ├── *.json          
-
-# Individual workflow files
-├── README.md           
-
-# Repository documentation
-├── claude.md           
-
-# This file
-
- - AI assistant context
-└── [other files]       
-
-# Additional configuration or documentation files
-```text
-
-text
-
-text
-
-#
-
-# Workflow File Format
-Each workflow JSON file contains:
-
-- **name**: Workflow identifier
-
-- **nodes**: Array of node objects defining operations
-
-- **connections**: Object defining how nodes are connected
-
-- **settings**: Workflow-level configuration
-
-- **staticData**: Persistent data across executions
-
-- **tags**: Categorization tags
-
-- **createdAt/updatedAt**: Timestamps
-
-#
-
-# Common Node Types
-
-- **Trigger Nodes**: webhook, cron, manual
-
-- **Integration Nodes**: HTTP Request, database connectors, API integrations
-
-- **Logic Nodes**: IF, Switch, Merge, Loop
-
-- **Data Nodes**: Function, Set, Transform Data
-
-- **Communication**: Email, Slack, Discord, etc.
-
-#
-
-# Working with This Repository
-
-#
-
-#
-
-# For Analysis Tasks
-When analyzing workflows in this repository:
-
-1. Parse JSON files to understand workflow structure
-
-2. Examine node chains to determine functionality
-
-3. Identify external integrations and dependencies
-
-4. Consider the business logic implemented by node connections
-
-#
-
-#
-
-# For Documentation Tasks
-When documenting workflows:
-
-1. Verify existing descriptions against actual implementation
-
-2. Identify trigger mechanisms and schedules
-
-3. List all external services and APIs used
-
-4. Note data transformations and business logic
-
-5. Highlight any error handling or retry mechanisms
-
-#
-
-#
-
-# For Modification Tasks
-When modifying workflows:
-
-1. Preserve the JSON structure and required fields
-
-2. Maintain node ID uniqueness
-
-3. Update connections when adding/removing nodes
-
-4. Test compatibility with n8n version requirements
-
-#
-
-# Key Considerations
-
-#
-
-#
-
-# Security
-
-- Workflow files may contain sensitive information in webhook URLs or API configurations
-
-- Credentials are typically stored separately in n8n, not in the workflow files
-
-- Be cautious with any hardcoded values or endpoints
-
-#
-
-#
-
-# Best Practices
-
-- Workflows should have clear, descriptive names
-
-- Complex workflows benefit from documentation nodes or comments
-
-- Error handling nodes improve reliability
-
-- Modular workflows (calling sub-workflows) improve maintainability
-
-#
-
-#
-
-# Common Patterns
-
-- **Data Pipeline**: Trigger → Fetch Data → Transform → Store/Send
-
-- **Integration Sync**: Cron → API Call → Compare → Update Systems
-
-- **Automation**: Webhook → Process → Conditional Logic → Actions
-
-- **Monitoring**: Schedule → Check Status → Alert if Issues
-
-#
-
-# Helpful Context for AI Assistants
-
-When assisting with this repository:
-
-1. **Workflow Analysis**: Focus on understanding the business purpose by examining the node flow, not just individual nodes.
-
-2. **Documentation Generation**: Create descriptions that explain what the workflow accomplishes, not just what nodes it contains.
-
-3. **Troubleshooting**: Common issues include:
-
-   - Incorrect node connections
-
-   - Missing error handling
-
-   - Inefficient data processing in loops
-
-   - Hardcoded values that should be parameters
-
-4. **Optimization Suggestions**:
-
-   - Identify redundant operations
-
-   - Suggest batch processing where applicable
-
-   - Recommend error handling additions
-
-   - Propose splitting complex workflows
-
-5. **Code Generation**: When creating tools to analyze these workflows:
-
-   - Handle various n8n format versions
-
-   - Account for custom nodes
-
-   - Parse expressions in node parameters
-
-   - Consider node execution order
-
-#
-
-# Repository-Specific Information
-[Add any specific information about your workflows, naming conventions, or special considerations here]
-
-#
-
-# Version Compatibility
-
-- n8n version: [Specify the n8n version these workflows are compatible with]
-
-- Last updated: [Date of last major update]
-
-- Migration notes: [Any version-specific considerations]
-
--
-
--
-
--
-
-[中文](./CLAUDE_ZH.md)
+# CLAUDE.md — n8n-workflows
+
+Fork de `Zie619/n8n-workflows` : une collection de workflows n8n **et** un catalogue
+(FastAPI + SQLite FTS5) pour les chercher. Langue de travail : français.
+Architecture détaillée : `ARCHITECTURE.md`. Audit de sécurité : `SECURITY-AUDIT.md`.
+
+## Mémoire permanente (à lire en premier)
+
+La mémoire de l'utilisateur vit dans le dossier `memory/` du dépôt privé `aliniane71-max/alboraa-bot`
+(`user.md`, `preferences.md`, `decisions.md`, `people.md`), pas dans ce dépôt.
+
+1. **Début de session** : attacher ce dépôt à la session s'il manque, lire les 4 fichiers avant de répondre.
+2. **Fin de session** : proposer un tableau Titre | Résumé, attendre « oui pour la mémoire », écrire au format
+   `- AAAA-MM-JJ — Titre : résumé (raison)`, puis commit + push sur `main` d'alboraa-bot.
+3. **Jamais de secret** dans la mémoire (clé, jeton, id Telegram, e-mail, téléphone).
+
+## Carte du dépôt
+
+| Chemin | Rôle |
+|---|---|
+| `workflows/<Intégration>/NNNN_<Service>_<Action>_<Déclencheur>.json` | 2061 workflows, 188 dossiers |
+| `catalog/domain.py`, `analysis.py`, `diagram.py` | Cœur pur (règles, analyse d'un workflow, Mermaid) : aucune E/S |
+| `catalog/service.py`, `ports.py`, `cache.py` | Cas d'usage + interfaces + cache mémoire versionné |
+| `catalog/adapters/` | SQLite (index en lecture seule, construction atomique), fichiers |
+| `catalog/api/` | FastAPI : routes, schémas, sécurité (middleware ASGI), `create_app` |
+| `catalog/cli.py` | `python -m catalog index|stats|serve` |
+| `api_server.py`, `run.py`, `workflow_db.py` | Façades de compatibilité (anciens points d'entrée) |
+| `scripts/validate_workflows.py` | Validation de tous les JSON (à lancer après toute modif) |
+| `scripts/restore_workflows.py` | Restauration des workflows depuis l'historique git (déjà appliquée) |
+| `tests/` | 83 tests pytest (domaine, indexeur, service, API, validateur) |
+| `Dockerfile`, `docker-compose*.yml`, `k8s/`, `helm/` | Déploiement (index construit dans l'image) |
+| `ai-stack/` | n8n + Agent Zero + ComfyUI en Docker (`start.sh`, `QUICK-START.md`) |
+| `src/` | Modules dormants, non branchés, non testés (voir `SECURITY-AUDIT.md`) |
+| `medcards-ai/` | Projet Next.js **sans rapport** : ne pas toucher sauf demande |
+
+## Commandes
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt               # runtime + pytest + flake8 (Python 3.9 → 3.14 ; CI : 3.10, 3.11, 3.14)
+
+python -m catalog index            # construit database/workflows.db (~2 s, atomique)
+python -m catalog serve --reload   # http://127.0.0.1:8000 (indexe si la base manque, hors production)
+python -m catalog stats            # chiffres de l'index
+python scripts/validate_workflows.py --quiet       # 0 erreur attendue (17 fichiers en avertissement)
+python -m pytest                   # ~1 s
+flake8 . --select=E9,F63,F7,F82 --exclude=.venv,medcards-ai   # règle bloquante de la CI
+docker build --target runtime -t catalog .         # image de production (non testée ici : pas de Docker)
+```
+
+## Règles de travail
+
+- **Ne jamais lire tout `workflows/`** : cibler un dossier ou passer par `/api/workflows?q=...`.
+- Dépendances : `catalog/domain.py` n'importe rien du reste ; `api/` et `adapters/` dépendent du service,
+  jamais l'inverse. Nouvelle source de données = nouvel adaptateur qui respecte `ports.py`.
+- Modifier un workflow : `id` de nodes uniques, `connections` indexé par **nom** de node, puis validateur
+  et `python -m catalog index`. Ne pas reformater les JSON existants (diffs illisibles).
+- SQL : requêtes paramétrées (`?`) uniquement. Texte de recherche → `domain.build_fts_query` (jamais brut).
+- Nom de fichier venant de l'extérieur → `domain.validate_filename` avant tout accès disque.
+- Le conteneur est en lecture seule : aucune écriture à l'exécution. Changer les données = redéployer.
+- Secrets : jamais dans git. `ai-stack/.env` est local ; le modèle est `ai-stack/.env.example`.
+- Dépendances : `requirements.txt` = runtime minimal (dans l'image) ; tests → `requirements-dev.txt` ;
+  `src/` → `requirements-extras.txt`.
+- Branche de travail : celle de la session. Pas de PR sans demande explicite.
+
+## Dette connue
+
+1. **Corrigé (décembre 2026)** : 2034 workflows avaient été cassés par un commit de masse (nodes
+   `error-handler-*` inexistants, liens par `id`). Restaurés depuis la révision `c4885eee` par
+   `scripts/restore_workflows.py` ; 1995 workflows ont désormais des liens valides (contre 4).
+   L'ancienne idée « remapper id → nom » était **fausse** : les liens pointaient vers des nodes absents.
+2. **À revoir à la main** (secrets possibles dans l'ancienne version, déjà publics dans l'historique git) :
+   `Code/0630_Code_Webhook_Create_Scheduled.json`, `Http/0156_HTTP_Awsrekognition_Automation_Webhook.json`,
+   `Http/0901_HTTP_GoogleSheets_Automate_Webhook.json`. 17 fichiers restent en avertissement au validateur.
+3. Le README annonce 4343 workflows : il y en a 2061 dans ce fork.
+4. `src/` : code dormant avec des faiblesses (mots de passe en SHA-256, CORS `*`, debug) → supprimer ou
+   réécrire, ne pas brancher tel quel.
+5. Chart Helm incomplet (seul le Deployment est templaté) ; manifestes k8s non validés par `kubectl`.

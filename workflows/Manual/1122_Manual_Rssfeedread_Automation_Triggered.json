@@ -1,25 +1,10 @@
 {
   "id": "7604ck94MeYXMHpN",
   "meta": {
-    "instanceId": "workflow-31ff5377",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:49.686459",
-    "updatedAt": "2025-09-29T07:07:49.686472",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "bd0e051174def82b88b5cd547222662900558d74b239c4048ea0f6b7ed61c642"
   },
   "name": "Read RSS feed from two different sources",
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
+  "tags": [],
   "nodes": [
     {
       "id": "fa8717e5-092a-4359-89cc-57cc8fa2bf25",
@@ -30,11 +15,10 @@
         180
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{ $json.url }}",
         "options": {}
       },
-      "typeVersion": 1,
-      "notes": "This rssFeedRead node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "62ce6cf3-fb83-4013-b288-40d179f35f99",
@@ -45,8 +29,7 @@
         100
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "notes": "This manualTrigger node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "81496a04-b986-4e13-b884-23562f953a37",
@@ -57,10 +40,9 @@
         100
       ],
       "parameters": {
-        "jsCode": "return [\n  {\n    json: {\n      url: '{{ $env.WEBHOOK_URL }}',\n    }\n  },\n  {\n    json: {\n      url: '{{ $env.WEBHOOK_URL }}',\n    }\n  }\n];"
+        "jsCode": "return [\n  {\n    json: {\n      url: 'https://medium.com/feed/n8n-io',\n    }\n  },\n  {\n    json: {\n      url: 'https://dev.to/feed/n8n',\n    }\n  }\n];"
       },
-      "typeVersion": 1,
-      "notes": "This code node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "6e3a444f-fec3-4a7f-a063-d5b152c5f43a",
@@ -73,40 +55,60 @@
       "parameters": {
         "options": {}
       },
-      "typeVersion": 3,
-      "notes": "This splitInBatches node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-978c5419",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 3
     }
   ],
   "active": false,
   "pinData": {},
   "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
+    "executionOrder": "v1"
   },
   "versionId": "8ad423d4-cf25-4b30-85c0-c50a26238e81",
-  "connections": {},
-  "description": "Automated workflow: Read RSS feed from two different sources. This workflow processes data and performs automated tasks.",
-  "notes": "Excellent quality workflow: Read RSS feed from two different sources. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Feed Read": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "RSS Feed Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking \"Execute Workflow\"": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

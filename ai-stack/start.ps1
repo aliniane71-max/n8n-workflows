@@ -143,6 +143,12 @@ $directories = @(
     "shared/workflows"
 )
 
+# Local .env from the committed template (never commit .env itself)
+if (-not (Test-Path ".env") -and (Test-Path ".env.example")) {
+    Copy-Item ".env.example" ".env"
+    Write-Success "Created: .env (from .env.example)"
+}
+
 foreach ($dir in $directories) {
     if (-not (Test-Path $dir)) {
         New-Item -ItemType Directory -Path $dir -Force | Out-Null

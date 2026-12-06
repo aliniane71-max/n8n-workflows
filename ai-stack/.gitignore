@@ -6,13 +6,12 @@
 data/
 shared/
 
-# Environment files with secrets
+# Environment files with secrets (the committed template is .env.example)
+.env
 .env.local
 .env.production
 .env.*.local
-
-# Keep .env as template but ignore overrides
-!.env
+!.env.example
 
 # OS files
 .DS_Store

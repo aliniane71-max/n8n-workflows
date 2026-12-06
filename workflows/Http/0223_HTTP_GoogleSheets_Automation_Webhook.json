@@ -1,16 +1,6 @@
 {
+  "name": "Production Workflow",
   "nodes": [
-    {
-      "id": "trigger-decf6a6c",
-      "name": "Manual Trigger",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        100,
-        100
-      ],
-      "parameters": {}
-    },
     {
       "name": "HTTP Request",
       "type": "n8n-nodes-base.httpRequest",
@@ -19,11 +9,10 @@
         840
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "https://randomuser.me/api/",
         "options": {}
       },
-      "typeVersion": 2,
-      "id": "node-2e0b9bf7"
+      "typeVersion": 2
     },
     {
       "name": "Google Sheets",
@@ -39,16 +28,15 @@
         },
         "sheetId": "qwertz",
         "operation": "append",
-        "authentication": "{{ $credentials.oAuth2 }}"
+        "authentication": "oAuth2"
       },
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "{{ $credentials.googleSheetsOAuth2Api.id }}",
+          "id": "2",
           "name": "google_sheets_oauth"
         }
       },
-      "typeVersion": 1,
-      "id": "node-2f58518e"
+      "typeVersion": 1
     },
     {
       "name": "Set",
@@ -73,8 +61,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "node-bea30e67"
+      "typeVersion": 1
     },
     {
       "name": "Spreadsheet File",
@@ -90,8 +77,7 @@
         "operation": "toFile",
         "fileFormat": "csv"
       },
-      "typeVersion": 1,
-      "id": "node-167486b1"
+      "typeVersion": 1
     },
     {
       "name": "Note",
@@ -105,8 +91,7 @@
         "height": 80,
         "content": "## JSON > Google Sheets"
       },
-      "typeVersion": 1,
-      "id": "node-8cabf23c"
+      "typeVersion": 1
     },
     {
       "name": "Note1",
@@ -120,55 +105,36 @@
         "height": 80,
         "content": "## JSON > CSV"
       },
-      "typeVersion": 1,
-      "id": "node-91407b82"
-    },
-    {
-      "id": "error-6510273d",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-41999a6b",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:45.680287",
-    "updatedAt": "2025-09-29T07:07:45.680308",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Set": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Spreadsheet File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

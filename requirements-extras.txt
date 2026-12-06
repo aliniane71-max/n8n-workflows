@@ -1,0 +1,10 @@
+# Only for the dormant modules in src/ (not wired to the API, not tested).
+# Not installed in the production image. See SECURITY-AUDIT.md before using them.
+-r requirements.txt
+PyJWT==2.15.1
+passlib[bcrypt]==1.9.6
+python-multipart==0.0.20
+httpx==0.28.1
+requests==2.32.5
+psutil==7.2.2
+email-validator==2.3.0

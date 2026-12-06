@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "TimescaleDB",
@@ -14,8 +15,7 @@
       "credentials": {
         "timescaleDb": "TimescaleDB"
       },
-      "typeVersion": 1,
-      "id": "node-9fc58b55"
+      "typeVersion": 1
     },
     {
       "name": "Set",
@@ -44,8 +44,7 @@
         "options": {},
         "keepOnlySet": true
       },
-      "typeVersion": 1,
-      "id": "node-92c26bcb"
+      "typeVersion": 1
     },
     {
       "name": "HTTP Request",
@@ -55,7 +54,7 @@
         260
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "https://api.wheretheiss.at/v1/satellites/25544/positions",
         "options": {},
         "queryParametersUi": {
           "parameter": [
@@ -66,8 +65,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-b451597d"
+      "typeVersion": 1
     },
     {
       "name": "Cron",
@@ -85,55 +83,42 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-fa50aedd"
-    },
-    {
-      "id": "error-58c11068",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-20705867",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:46.315516",
-    "updatedAt": "2025-09-29T07:07:46.315532",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Set": {
+      "main": [
+        [
+          {
+            "node": "TimescaleDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cron": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

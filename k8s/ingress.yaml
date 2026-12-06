@@ -1,3 +1,6 @@
+# Single public entry point: TLS and per-client rate limiting.
+# Removed: `rewrite-target: /`, which rewrites every path to "/" and breaks the
+# API, and the plain-HTTP dev ingress that sent basic-auth passwords unencrypted.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -6,15 +9,16 @@ metadata:
   labels:
     app.kubernetes.io/name: n8n-workflows-docs
   annotations:
-    kubernetes.io/ingress.class: "nginx"
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
-    nginx.ingress.kubernetes.io/rewrite-target: /
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
-    nginx.ingress.kubernetes.io/use-regex: "true"
-    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
-    nginx.ingress.kubernetes.io/rate-limit-rps: "100"
+    # HSTS is a controller-wide setting in ingress-nginx (ConfigMap key "hsts").
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"     # read-only API: no uploads
+    nginx.ingress.kubernetes.io/limit-rps: "20"           # per client IP
+    nginx.ingress.kubernetes.io/limit-burst-multiplier: "3"
+    nginx.ingress.kubernetes.io/limit-connections: "20"
 spec:
+  ingressClassName: nginx
   tls:
   - hosts:
     - workflows.yourdomain.com
@@ -29,31 +33,4 @@ spec:
           service:
             name: workflows-docs-service
             port:
-              number: 80
----
-# Alternative Ingress for development/staging
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: workflows-docs-ingress-dev
-  namespace: n8n-workflows
-  labels:
-    app.kubernetes.io/name: n8n-workflows-docs
-  annotations:
-    kubernetes.io/ingress.class: "nginx"
-    nginx.ingress.kubernetes.io/rewrite-target: /
-    nginx.ingress.kubernetes.io/auth-type: basic
-    nginx.ingress.kubernetes.io/auth-secret: basic-auth
-    nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required - N8N Workflows Docs'
-spec:
-  rules:
-  - host: workflows-dev.yourdomain.com
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: workflows-docs-service
-            port:
-              number: 80
+              name: http

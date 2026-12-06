@@ -1,15 +1,8 @@
 {
+  "name": "If Workflow",
   "meta": {
-    "instanceId": "workflow-f9c393a5",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:42.259825",
-    "updatedAt": "2025-09-29T07:07:42.259849",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
+    "instanceId": "257476b1ef58bf3cb6a46e65fac7ee34a53a5e1a8492d5c6e4da5f87c9b82833",
+    "templateId": "2129"
   },
   "nodes": [
     {
@@ -43,8 +36,7 @@
           ]
         }
       },
-      "typeVersion": 2,
-      "notes": "This if node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "c1325687-53cf-404f-9f9c-16696be0fcce",
@@ -59,8 +51,7 @@
         "height": 255.97404402400312,
         "content": "## Setup\n1. Add `Clearbit`, `Hubspot`, and `Calendly` credentials\n2. Click on `Test workflow`\n3. Book meeting on Calendly so the event starts the workflow"
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "8c1f4364-1e5b-4d63-b11d-295a683ace73",
@@ -76,8 +67,7 @@
         "height": 260.45841271216835,
         "content": "Replace this node with your booking tool of choice"
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "0fd0557e-56da-4b64-8f50-e931022d630b",
@@ -93,8 +83,7 @@
         "height": 260.45841271216835,
         "content": "Map all data found about the company that you interested in"
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "9fe1367e-1d8b-4384-a920-8a6ebfcbb0db",
@@ -110,8 +99,7 @@
         "height": 260.45841271216835,
         "content": "Make sure to map the email field from the data your booking tool provides"
       },
-      "typeVersion": 1,
-      "notes": "This stickyNote node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "241835fc-1369-4c67-8de2-ffc86336369f",
@@ -146,7 +134,7 @@
       "parameters": {
         "name": "={{ $('Enrich company').item.json.name }}",
         "resource": "company",
-        "authentication": "{{ $credentials.oAuth2 }}",
+        "authentication": "oAuth2",
         "additionalFields": {
           "twitterBio": "={{ $('Enrich company').item.json.twitter.bio }}",
           "description": "={{ $('Enrich company').item.json.description }}",
@@ -166,8 +154,7 @@
         }
       },
       "typeVersion": 2,
-      "alwaysOutputData": true,
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
+      "alwaysOutputData": true
     },
     {
       "id": "b3ce17b4-ea85-4051-9231-67218d8586ea",
@@ -182,7 +169,7 @@
         "options": {
           "resolveData": true
         },
-        "authentication": "{{ $credentials.oAuth2 }}",
+        "authentication": "oAuth2",
         "additionalFields": {
           "associatedCompanyId": "={{ $json.companyId }}"
         }
@@ -193,8 +180,7 @@
           "name": "HubSpot account"
         }
       },
-      "typeVersion": 2,
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "b7eb2b8d-4460-4aa3-b78d-fa5d575b0577",
@@ -221,7 +207,7 @@
           "twitterFollowers": "={{ $('Enrich company').item.json.twitter.followers }}",
           "numberOfEmployees": "={{ $('Enrich company').item.json.metrics.employees }}"
         },
-        "authentication": "{{ $credentials.oAuth2 }}"
+        "authentication": "oAuth2"
       },
       "credentials": {
         "hubspotOAuth2Api": {
@@ -229,8 +215,7 @@
           "name": "HubSpot account"
         }
       },
-      "typeVersion": 2,
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "7215afb3-c9af-4b94-bb55-6cd95c075af5",
@@ -241,8 +226,7 @@
         600
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "notes": "This noOp node performs automated tasks as part of the workflow."
+      "typeVersion": 1
     },
     {
       "id": "97bcd33e-333b-4e2f-a450-e415c774e1b1",
@@ -370,8 +354,7 @@
           ]
         }
       },
-      "typeVersion": 2,
-      "notes": "This filter node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "17905d5e-bdc6-4419-b10e-5f390b92f269",
@@ -387,7 +370,7 @@
         "options": {},
         "resource": "company",
         "operation": "searchByDomain",
-        "authentication": "{{ $credentials.oAuth2 }}"
+        "authentication": "oAuth2"
       },
       "credentials": {
         "hubspotOAuth2Api": {
@@ -396,8 +379,7 @@
         }
       },
       "typeVersion": 2,
-      "alwaysOutputData": true,
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
+      "alwaysOutputData": true
     },
     {
       "id": "c3eff32b-a767-4165-9424-112cb85c8949",
@@ -410,7 +392,7 @@
       "parameters": {
         "email": "={{ $('Enrich email').item.json.email }}",
         "options": {},
-        "authentication": "{{ $credentials.oAuth2 }}",
+        "authentication": "oAuth2",
         "additionalFields": {
           "lastName": "={{ $('Enrich email').item.json.name.familyName }}",
           "firstName": "={{ $('Enrich email').item.json.name.fullName }}"
@@ -422,8 +404,7 @@
           "name": "HubSpot account"
         }
       },
-      "typeVersion": 2,
-      "notes": "This hubspot node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "55aaa7fc-d138-499a-8246-57e978062a20",
@@ -455,8 +436,7 @@
           ]
         }
       },
-      "typeVersion": 2,
-      "notes": "This if node performs automated tasks as part of the workflow."
+      "typeVersion": 2
     },
     {
       "id": "372c6118-5670-4afb-8e1d-df61c24acfd3",
@@ -478,46 +458,119 @@
           "name": "Calendly account"
         }
       },
-      "typeVersion": 1,
-      "notes": "This calendlyTrigger node performs automated tasks as part of the workflow."
-    },
-    {
-      "id": "error-79d61a07",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
   "pinData": {},
-  "connections": {},
-  "name": "If Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3,
-    "retryDelay": 1000
-  },
-  "description": "Automated workflow: If Workflow. This workflow integrates 7 different services: stickyNote, filter, hubspot, clearbit, calendlyTrigger. It contains 16 nodes and follows best practices for error handling and security.",
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "notes": "Excellent quality workflow: If Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Enrich email": {
+      "main": [
+        [
+          {
+            "node": "If person has a company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Contact not found, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create company": {
+      "main": [
+        [
+          {
+            "node": "Upsert contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich company": {
+      "main": [
+        [
+          {
+            "node": "Search company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search company": {
+      "main": [
+        [
+          {
+            "node": "if company does not exist on CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendly Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter out personal emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If person has a company": {
+      "main": [
+        [
+          {
+            "node": "Enrich company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upsert lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter out personal emails": {
+      "main": [
+        [
+          {
+            "node": "Enrich email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if company does not exist on CRM": {
+      "main": [
+        [
+          {
+            "node": "Create company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }

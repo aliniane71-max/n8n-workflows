@@ -1,4 +1,5 @@
 {
+  "name": "Production Workflow",
   "nodes": [
     {
       "name": "On clicking 'execute'",
@@ -8,8 +9,7 @@
         300
       ],
       "parameters": {},
-      "typeVersion": 1,
-      "id": "node-2d7a18d1"
+      "typeVersion": 1
     },
     {
       "name": "Item Lists",
@@ -22,8 +22,7 @@
         "options": {},
         "fieldToSplitOut": "post"
       },
-      "typeVersion": 1,
-      "id": "node-3875c410"
+      "typeVersion": 1
     },
     {
       "name": "Extract Posts",
@@ -45,8 +44,7 @@
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-2922afd2"
+      "typeVersion": 1
     },
     {
       "name": "Fetch Website",
@@ -56,14 +54,13 @@
         300
       ],
       "parameters": {
-        "url": "{{ $env.BASE_URL }}",
+        "url": "={{$json[\"base_domain\"]}}/blog/category/release",
         "options": {
           "timeout": 10000
         },
         "responseFormat": "string"
       },
-      "typeVersion": 1,
-      "id": "node-4216d589"
+      "typeVersion": 1
     },
     {
       "name": "Set URL",
@@ -83,8 +80,7 @@
         },
         "options": {}
       },
-      "typeVersion": 1,
-      "id": "node-09ea9737"
+      "typeVersion": 1
     },
     {
       "name": "Complete Link",
@@ -104,8 +100,7 @@
         },
         "options": {}
       },
-      "typeVersion": 1,
-      "id": "node-54b0a6ad"
+      "typeVersion": 1
     },
     {
       "name": "Format Date",
@@ -120,8 +115,7 @@
         "toFormat": "YYYY-MM-DD",
         "dataPropertyName": "date"
       },
-      "typeVersion": 1,
-      "id": "node-fbba747b"
+      "typeVersion": 1
     },
     {
       "name": "Create RSS Items",
@@ -133,8 +127,7 @@
       "parameters": {
         "functionCode": "return {\n  rss_item: \n`<item>\n  <title>${item.title}</title>\n  <link>${item.link}</link>\n  <description>${item.description}</description>\n  <pubDate>${item.date}</pubDate>\n</item>`\n}"
       },
-      "typeVersion": 1,
-      "id": "node-48a40686"
+      "typeVersion": 1
     },
     {
       "name": "Webhook",
@@ -149,8 +142,7 @@
         "options": {},
         "responseMode": "responseNode"
       },
-      "typeVersion": 1,
-      "id": "node-ee93568b"
+      "typeVersion": 1
     },
     {
       "name": "Respond to Webhook",
@@ -173,8 +165,7 @@
         "respondWith": "text",
         "responseBody": "={{$json[\"feed\"]}}"
       },
-      "typeVersion": 1,
-      "id": "node-db210ce6"
+      "typeVersion": 1
     },
     {
       "name": "Prepare Response",
@@ -186,8 +177,7 @@
       "parameters": {
         "functionCode": "let feed =\n`<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<rss version=\"2.0\">\n\n<channel>\n  <title>Baserow Releases</title>\n  <link>https://baserow.io/blog/category/release</link>\n  <description>Stay up to date with the latest changes and updates of Baserow</description>\n  ${items.map(e => e.json.rss_item).join('\\n')}\n</channel>\n\n</rss>`;\n\nreturn [{\n  json: {\n    feed: feed\n  }\n}];"
       },
-      "typeVersion": 1,
-      "id": "node-707c969e"
+      "typeVersion": 1
     },
     {
       "name": "Extract Fields",
@@ -216,61 +206,136 @@
               "returnValue": "attribute"
             },
             {
-              "key": "{{ $credentials.key }}",
+              "key": "description",
               "cssSelector": ".blog-listing__post-description"
             }
           ]
         }
       },
-      "typeVersion": 1,
-      "id": "node-24ced09b"
-    },
-    {
-      "id": "error-03f6a859",
-      "name": "Error Handler",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1000,
-        400
-      ],
-      "parameters": {
-        "message": "Workflow execution error",
-        "options": {}
-      }
+      "typeVersion": 1
     }
   ],
-  "connections": {},
-  "name": "Production Workflow",
-  "settings": {
-    "executionOrder": "v1",
-    "saveManualExecutions": true,
-    "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": null,
-    "timezone": "UTC",
-    "executionTimeout": 3600,
-    "maxExecutions": 1000,
-    "retryOnFail": true,
-    "retryCount": 3
-  },
-  "meta": {
-    "instanceId": "workflow-f4c98426",
-    "versionId": "1.0.0",
-    "createdAt": "2025-09-29T07:07:44.103216",
-    "updatedAt": "2025-09-29T07:07:44.103226",
-    "owner": "n8n-user",
-    "license": "MIT",
-    "category": "automation",
-    "status": "active",
-    "priority": "high",
-    "environment": "production"
-  },
-  "tags": [
-    "automation",
-    "n8n",
-    "production-ready",
-    "excellent",
-    "optimized"
-  ],
-  "description": "Production-ready workflow: Production Workflow. This workflow has been optimized for production use with comprehensive error handling, security, and documentation."
+  "connections": {
+    "Set URL": {
+      "main": [
+        [
+          {
+            "node": "Fetch Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Set URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Item Lists": {
+      "main": [
+        [
+          {
+            "node": "Extract Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Date": {
+      "main": [
+        [
+          {
+            "node": "Create RSS Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Complete Link": {
+      "main": [
+        [
+          {
+            "node": "Format Date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Posts": {
+      "main": [
+        [
+          {
+            "node": "Item Lists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Website": {
+      "main": [
+        [
+          {
+            "node": "Extract Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Fields": {
+      "main": [
+        [
+          {
+            "node": "Complete Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create RSS Items": {
+      "main": [
+        [
+          {
+            "node": "Prepare Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Set URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
 }
