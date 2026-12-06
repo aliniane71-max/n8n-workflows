@@ -35,6 +35,7 @@ sont le déni de service, la fuite d'information, la chaîne d'approvisionnement
 | S11 | **Faible** | CORS : `POST` + en-tête `Authorization` autorisés alors que l'API est en GET | Surface inutile si un endpoint d'écriture réapparaît | `GET` seul, sans identifiants | testé |
 | S12 | **Faible** | Labels Mermaid non échappés (nom de node libre) | Injection de syntaxe Mermaid ; XSS seulement si le front affiche en `securityLevel: loose` (*à vérifier*) | Échappement `# " < >` et retours ligne | testé |
 | S13 | **Faible** | 7 paquets inutiles dans l'image (PyJWT, passlib, psutil, gunicorn, requests…) | Chaque paquet ajoute ses CVE au scan et à la surface | `requirements.txt` réduit à 4 paquets ; reste dans `-dev` / `-extras` | lu |
+| S21 | **Élevée** | `starlette==0.49.3` : 5 CVE signalées par Trivy (2 élevées : déni de service via `request.form()`, SSRF `StaticFiles` sous Windows ; 2 moyennes ; 1 faible) | Selon la CVE : déni de service, contournement via un en-tête `Host` malformé, fuite d'information | `fastapi==0.165.2` + `starlette==1.10.0` (Python 3.11+ requis) | testé (83 tests sur 3.11, 3.13, 3.14 + serveur réel) |
 | — | Info | `ai-stack/.env` suivi par git (ne contenait que des valeurs d'exemple) | Une vraie valeur ajoutée plus tard aurait été publiée | Retiré, `.env.example` fourni | lu |
 
 ## 3. Constats ouverts (à traiter)

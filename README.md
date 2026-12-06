@@ -68,7 +68,7 @@ Visit **[zie619.github.io/n8n-workflows](https://zie619.github.io/n8n-workflows)
 ## Local Installation
 
 ### Prerequisites
-- Python 3.9+
+- Python 3.11+
 - pip (Python package manager)
 - 100MB free disk space
 
