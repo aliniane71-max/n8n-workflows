@@ -37,7 +37,7 @@ La mémoire de l'utilisateur vit dans le dossier `memory/` du dépôt privé `al
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt               # runtime + pytest + flake8 (Python 3.9 → 3.13)
+pip install -r requirements-dev.txt               # runtime + pytest + flake8 (Python 3.9 → 3.14 ; CI : 3.10, 3.11, 3.14)
 
 python -m catalog index            # construit database/workflows.db (~2 s, atomique)
 python -m catalog serve --reload   # http://127.0.0.1:8000 (indexe si la base manque, hors production)

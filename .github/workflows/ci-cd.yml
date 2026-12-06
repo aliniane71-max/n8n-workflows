@@ -17,9 +17,10 @@ jobs:
     name: Run Tests
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false  # one failing version must not cancel the others
       matrix:
-        # Oldest supported, Docker image version, newest
-        python-version: ['3.9', '3.11', '3.13']
+        # Oldest available on ubuntu-latest (26.04 has no 3.9), Docker image version, newest stable
+        python-version: ['3.10', '3.11', '3.14']
 
     steps:
     - name: Checkout code
