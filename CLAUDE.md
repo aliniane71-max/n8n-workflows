@@ -4,6 +4,16 @@ Fork de `Zie619/n8n-workflows` : une collection de workflows n8n **et** un catal
 (FastAPI + SQLite FTS5) pour les chercher. Langue de travail : français.
 Architecture détaillée : `ARCHITECTURE.md`. Audit de sécurité : `SECURITY-AUDIT.md`.
 
+## Mémoire permanente (à lire en premier)
+
+La mémoire de l'utilisateur vit dans le dossier `memory/` du dépôt privé `aliniane71-max/alboraa-bot`
+(`user.md`, `preferences.md`, `decisions.md`, `people.md`), pas dans ce dépôt.
+
+1. **Début de session** : attacher ce dépôt à la session s'il manque, lire les 4 fichiers avant de répondre.
+2. **Fin de session** : proposer un tableau Titre | Résumé, attendre « oui pour la mémoire », écrire au format
+   `- AAAA-MM-JJ — Titre : résumé (raison)`, puis commit + push sur `main` d'alboraa-bot.
+3. **Jamais de secret** dans la mémoire (clé, jeton, id Telegram, e-mail, téléphone).
+
 ## Carte du dépôt
 
 | Chemin | Rôle |
