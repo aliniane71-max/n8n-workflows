@@ -19,8 +19,8 @@ jobs:
     strategy:
       fail-fast: false  # one failing version must not cancel the others
       matrix:
-        # Oldest available on ubuntu-latest (26.04 has no 3.9), Docker image version, newest stable
-        python-version: ['3.10', '3.11', '3.14']
+        # Oldest supported (= Docker image, Starlette 1.x needs 3.11+), previous stable, newest stable
+        python-version: ['3.11', '3.13', '3.14']
 
     steps:
     - name: Checkout code

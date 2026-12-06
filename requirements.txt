@@ -1,9 +1,10 @@
 # Runtime dependencies of the catalog API (what the production image installs).
-# Pinned versions tested on Python 3.9 to 3.14 (Docker image uses 3.11; CI runs 3.10, 3.11, 3.14).
+# Pinned versions tested on Python 3.11 to 3.14 (Docker image uses 3.11; CI runs 3.11, 3.13, 3.14).
+# Starlette 1.x is required: 0.49.x has known CVEs (Trivy, December 2026); it needs Python 3.11+.
 # All have prebuilt wheels: no Rust or C compiler needed to install.
 # Keep this list minimal: every package here ships in the image and widens
 # the attack surface. Tests: requirements-dev.txt. src/ modules: requirements-extras.txt.
-fastapi==0.128.8
-starlette==0.49.3
+fastapi==0.165.2
+starlette==1.10.0
 uvicorn[standard]==0.39.0
 pydantic==2.13.5
